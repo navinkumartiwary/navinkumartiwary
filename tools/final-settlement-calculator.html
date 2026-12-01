@@ -192,7 +192,7 @@ button.b:disabled{opacity:.6;cursor:wait}
 <tbody>
 <tr><td>Start Date</td><td class="c"><span id="lstart">-</span><input type="hidden" id="lfrom"></td></tr>
 <tr><td>End Date</td><td class="c" id="lend">-</td></tr>
-<tr><td>Prev. Paid Leaves Taken:</td><td class="in"><input id="ltak" type="number" step="0.5" inputmode="decimal"></td></tr>
+<tr><td>Prev. (Paid Leaves Taken + Lapse Leave):</td><td class="in"><input id="ltak" type="number" step="0.5" inputmode="decimal"></td></tr>
 <tr><td>Unpaid Days (if any):</td><td class="in"><input id="unp" type="number" step="0.5" inputmode="decimal"></td></tr>
 <tr><td>Total Work Days:</td><td class="c" id="lwork">-</td></tr>
 <tr><td>Entitled (1 yr &amp; above):</td><td class="c" id="le1">-</td></tr>
@@ -251,8 +251,8 @@ button.b:disabled{opacity:.6;cursor:wait}
 <h3>Leave</h3>
 <ul>
 <li>Total work days = (End date − Leave start date + 1) − Unpaid days</li>
-<li>1 year &amp; above: <code>Work days × 30 ÷ 365 − Previous paid leaves taken</code></li>
-<li>6 months to under 1 year: <code>Work days × 24 ÷ 365 − Previous paid leaves taken</code> (2 days a month); under 6 months: nil</li>
+<li>1 year &amp; above: <code>Work days × 30 ÷ 365 − (Previous paid leaves taken + Lapse leave)</code></li>
+<li>6 months to under 1 year: <code>Work days × 24 ÷ 365 − (Previous paid leaves taken + Lapse leave)</code> (2 days a month); under 6 months: nil</li>
 <li>Leave salary = Basic ÷ 30 × Total leave days</li>
 </ul>
 <h3>Gratuity</h3>
@@ -396,7 +396,7 @@ if(el.type==='number'){if(v==='')return el.id==='gunp'?($('unp').value||'-'):'-'
 function snap(){
 const src=$('f'),c=src.cloneNode(true);c.removeAttribute('id');
 const si=[...src.querySelectorAll('input,select')],ci=[...c.querySelectorAll('input,select')];
-si.forEach((el,i)=>{if(el.classList.contains('dtx')||el.type==='hidden'){ci[i].remove();return}const sp=document.createElement('span');sp.className='pvv';sp.textContent=shown(el);sp.style.textAlign=getComputedStyle(el).textAlign;ci[i].replaceWith(sp)});
+c.querySelectorAll('tr').forEach(r=>r.style.height='');si.forEach((el,i)=>{if(el.classList.contains('dtx')||el.type==='hidden'){ci[i].remove();return}const sp=document.createElement('span');sp.className='pvv';sp.textContent=shown(el);sp.style.textAlign=getComputedStyle(el).textAlign;ci[i].replaceWith(sp)});
 c.querySelectorAll('.bar,.note,.msg,.warn,.set,.dcal').forEach(e=>e.remove());
 c.querySelectorAll('.stack,.te').forEach(e=>e.classList.remove('stack','te'));
 const sal=c.querySelector('.sal');sal.querySelector('colgroup col:last-child').remove();
@@ -410,7 +410,7 @@ const say=t=>{$('msg').textContent=t};
 const fname=()=>{const g=id=>$(id).value.trim();const b=['Final Settlement',g('nm'),g('eid')].filter(Boolean).join(' - ').replace(/[\\/:*?"<>|]+/g,' ');return b+'.pdf'};
 async function makePdf(){
 if(!window.jspdf||!window.html2canvas)throw new Error('lib');
-const w=snap();w.style.cssText='position:fixed;left:-10000px;top:0';document.body.appendChild(w);
+const w=snap();w.style.cssText='position:fixed;left:-10000px;top:0';document.body.appendChild(w);eqRows(w);
 try{if(document.fonts&&document.fonts.ready)await document.fonts.ready;
 const cv=await window.html2canvas(w,{scale:2,backgroundColor:'#ffffff',useCORS:true,logging:false});
 const doc=new window.jspdf.jsPDF({unit:'pt',format:'a4'});const PW=595.28,PH=841.89,M=22;
@@ -420,7 +420,7 @@ async function savePdf(lead){const b=$('pdf');b.disabled=true;say((lead||'')+'Pr
 try{const blob=await makePdf();const u=URL.createObjectURL(blob);const a=document.createElement('a');a.href=u;a.download=fname();document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);say('PDF saved.')}
 catch(e){const c=e&&e.code;say(e&&e.message==='lib'?'The PDF tools did not load. Check the connection and reload the page.':'Could not save the PDF.')}
 finally{b.disabled=false}}
-addEventListener('beforeprint',()=>{$('pv')?.remove();const w=snap();w.id='pv';document.body.appendChild(w)});
+addEventListener('beforeprint',()=>{$('pv')?.remove();const w=snap();w.id='pv';w.style.cssText='display:block;position:absolute;left:-10000px;top:0;width:718px';document.body.appendChild(w);eqRows(w);w.style.cssText=''});
 addEventListener('afterprint',()=>{$('pv')?.remove()});
 $('pdf').addEventListener('click',()=>savePdf());
 $('pr').addEventListener('click',()=>{let fired=false;const on=()=>{fired=true};addEventListener('beforeprint',on,{once:true});
@@ -430,12 +430,16 @@ const MI={jan:0,feb:1,mar:2,apr:3,may:4,jun:5,jul:6,aug:7,sep:8,oct:9,nov:10,dec
 function parseD(s){s=s.trim();if(!s)return '';let d,mo,y,m=s.match(/^(\d{1,2})[\s\-\/.]*([A-Za-z]{3,9})[\s\-\/.,]*(\d{2}|\d{4})$/);
 if(m){d=+m[1];mo=MI[m[2].slice(0,3).toLowerCase()];y=+m[3]}else{m=s.match(/^(\d{1,2})[\-\/.\s](\d{1,2})[\-\/.\s](\d{2}|\d{4})$/);if(!m)return null;d=+m[1];mo=+m[2]-1;y=+m[3]}
 if(mo==null||mo<0||mo>11)return null;if(y<100)y+=y>50?1900:2000;const t=new Date(Date.UTC(y,mo,d));if(t.getUTCDate()!==d||t.getUTCMonth()!==mo)return null;return t.toISOString().slice(0,10)}
+function eqRows(root){const t=root.querySelectorAll('.two > table');if(t.length!==2)return;const A=[...t[0].rows],B=[...t[1].rows];
+A.concat(B).forEach(r=>r.style.height='');if(root===document&&innerWidth<=680)return;
+A.forEach((r,i)=>{const s=B[i];if(!s)return;const h=Math.max(r.getBoundingClientRect().height,s.getBoundingClientRect().height);r.style.height=s.style.height=h+'px'})}
+addEventListener('resize',()=>eqRows(document));
 function syncD(){document.querySelectorAll('.dtx').forEach(x=>{if(document.activeElement===x)return;const v=$(x.dataset.d).value;x.value=v?ds(D(v)):'';x.classList.remove('bad')})}
 document.querySelectorAll('.dtx').forEach(x=>{
 x.addEventListener('change',()=>{const r=parseD(x.value);if(r===null){x.classList.add('bad');return}x.classList.remove('bad');$(x.dataset.d).value=r;calc();save();x.value=r?ds(D(r)):''});
 x.addEventListener('blur',()=>{if(!x.classList.contains('bad'))syncD()})});
 document.querySelectorAll('.dcal').forEach(b=>b.addEventListener('click',()=>{const n=$(b.dataset.d);try{n.showPicker()}catch(e){n.focus()}}));
-load();drawRows();calc();
+load();drawRows();calc();eqRows(document);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>eqRows(document));
 }
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
