@@ -240,8 +240,8 @@ button.b:disabled{opacity:.6;cursor:wait}
 <tr><td>I.&nbsp;&nbsp; Leave Salary</td><td class="c" id="t1d">-</td><td class="r" id="t1">-</td></tr>
 <tr><td>II.&nbsp; Gratuity</td><td class="c" id="t2d">-</td><td class="r" id="t2">-</td></tr>
 <tr><td>III. Balance Salary</td><td class="c" id="t3d">-</td><td class="r" id="t3">-</td></tr>
-<tr><td>IV.&nbsp; Other Earnings</td><td class="in"><input id="oe_r" placeholder="Earnings Details" style="text-align:left"></td><td class="in"><input id="oe" type="number" step="0.01" inputmode="decimal" style="text-align:right"></td></tr>
-<tr><td>V.&nbsp;&nbsp; Deductions</td><td class="in"><input id="dd_r" placeholder="Deduction Details" style="text-align:left"></td><td class="in"><input id="dd" type="number" min="0" step="0.01" inputmode="decimal" style="text-align:right"></td></tr>
+<tr><td>IV.&nbsp; Other Earnings</td><td class="in"><input id="oe_r" placeholder="Earnings Details" style="text-align:left"></td><td class="in"><input id="oe" class="mny" inputmode="decimal" autocomplete="off" style="text-align:right"></td></tr>
+<tr><td>V.&nbsp;&nbsp; Deductions</td><td class="in"><input id="dd_r" placeholder="Deduction Details" style="text-align:left"></td><td class="in"><input id="dd" class="mny ded" inputmode="decimal" autocomplete="off" style="text-align:right"></td></tr>
 <tr class="tot"><td colspan="2">TOTAL</td><td class="r" id="gt">-</td></tr>
 <tr class="net"><td colspan="2">NET PAYABLE AMOUNT<span class="sub rnd" id="rnd"></span></td><td class="r" id="net">-</td></tr>
 </tbody></table>
@@ -312,7 +312,8 @@ const DEF={why:'RESIGNATION',abg:'nil',eid:'',nm:'',des:'',doj:'',lwd:'',bas:'',
 const BLANK=()=>({m:'',d:'',n:'',e:'',h:'',r:''});const DROWS=[BLANK()];
 const KEY='final-settlement-v3',DAY=864e5;
 const $=id=>document.getElementById(id);
-const num=x=>{const v=parseFloat(x);return isFinite(v)?v:0};
+const num=x=>{let s=String(x==null?'':x).replace(/,/g,'').trim();const br=/^\(.*\)/.test(s);s=s.replace(/[()]/g,'');const v=parseFloat(s);return isFinite(v)?(br?-Math.abs(v):v):0};
+const pn=v=>v<0?'('+f(-v)+')':f(v);
 const r2=v=>Math.round((v+Number.EPSILON)*100)/100;
 const f=v=>r2(v).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
 const aed=v=>v?(v<0?'('+f(-v)+') AED':f(v)+' AED'):'-';
@@ -395,7 +396,7 @@ syncD();
 }
 
 function text(){const L=last,g=L.g;if(!g)return '';const out=['FINAL SETTLEMENT CALCULATOR',`Reason\t${L.why}`,`ID. No.\t${g('eid')}`,`Name\t${g('nm')}`,`Designation\t${g('des')}`,`Joining date\t${ds(L.doj)}`,`End date\t${ds(L.lwd)}`,`Basic\t${f(L.bas)}`,`Total salary\t${f(L.tot)}`,'',
-`I. Leave Salary (${L.ltd.toFixed(4)} days)\t${f(L.ls)}`,`II. Gratuity (${L.gd.toFixed(4)} days)\t${f(L.ga)}`,`III. Balance Salary (${L.months.join(', ')})\t${f(L.bs)}`,`IV. Other Earnings${g('oe_r')?' - '+g('oe_r'):''}\t${f(L.oe)}`,`V. Deductions${g('dd_r')?' - '+g('dd_r'):''}\t${f(-L.dd)}`,`TOTAL\t${f(L.gt)}`,`NET PAYABLE AMOUNT\t${f(L.net)}`];return out.join('\n')}
+`I. Leave Salary (${L.ltd.toFixed(4)} days)\t${f(L.ls)}`,`II. Gratuity (${L.gd.toFixed(4)} days)\t${f(L.ga)}`,`III. Balance Salary (${L.months.join(', ')})\t${f(L.bs)}`,`IV. Other Earnings${g('oe_r')?' - '+g('oe_r'):''}\t${pn(L.oe)}`,`V. Deductions${g('dd_r')?' - '+g('dd_r'):''}\t${pn(-L.dd)}`,`TOTAL\t${f(L.gt)}`,`NET PAYABLE AMOUNT\t${f(L.net)}`];return out.join('\n')}
 
 $('rows').addEventListener('input',e=>{const t=e.target,tr=t.closest('tr');if(!tr||!t.dataset.k)return;rows[+tr.dataset.i][t.dataset.k]=t.value;calc();save()});
 $('rows').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;rows.splice(+b.dataset.del,1);if(!rows.length)rows.push(BLANK());drawRows();calc();save()});
@@ -464,7 +465,12 @@ document.querySelectorAll('input.dys').forEach(x=>{
 x.addEventListener('focus',()=>{x.value=x.value.replace(/[^0-9.]/g,'')});
 x.addEventListener('input',()=>{const c=x.value.replace(/[^0-9.]/g,'').replace(/(\..*)\./g,'$1');if(c!==x.value)x.value=c});
 x.addEventListener('blur',()=>{x.value=x.value.trim()===''?'':dz(x.value);save()})});
-function syncD(){fitT();document.querySelectorAll('input.dys').forEach(x=>{if(document.activeElement!==x&&x.value.trim()!==''&&!/Days?$/.test(x.value))x.value=dz(x.value)});document.querySelectorAll('#rows tr').forEach(tr=>{const x=tr.querySelector('.mtx');if(!x||document.activeElement===x)return;const r=rows[+tr.dataset.i];x.value=r&&r.m?ml(r.m):''});document.querySelectorAll('.dtx').forEach(x=>{if(document.activeElement===x)return;const v=$(x.dataset.d).value;x.value=v?ds(D(v)):'';x.classList.remove('bad')})}
+const mfmt=x=>{if(x.value.trim()==='')return '';const v=num(x.value);return x.classList.contains('ded')?(v?'('+f(Math.abs(v))+')':f(0)):pn(v)};
+document.querySelectorAll('input.mny').forEach(x=>{
+x.addEventListener('focus',()=>{if(x.value.trim()==='')return;const v=num(x.value);x.value=String(x.classList.contains('ded')?Math.abs(v):v)});
+x.addEventListener('input',()=>{const c=x.value.replace(/[^0-9.\-]/g,'');if(c!==x.value)x.value=c});
+x.addEventListener('blur',()=>{x.value=mfmt(x);save()})});
+function syncD(){fitT();document.querySelectorAll('input.mny').forEach(x=>{if(document.activeElement!==x&&x.value.trim()!=='')x.value=mfmt(x)});document.querySelectorAll('input.dys').forEach(x=>{if(document.activeElement!==x&&x.value.trim()!==''&&!/Days?$/.test(x.value))x.value=dz(x.value)});document.querySelectorAll('#rows tr').forEach(tr=>{const x=tr.querySelector('.mtx');if(!x||document.activeElement===x)return;const r=rows[+tr.dataset.i];x.value=r&&r.m?ml(r.m):''});document.querySelectorAll('.dtx').forEach(x=>{if(document.activeElement===x)return;const v=$(x.dataset.d).value;x.value=v?ds(D(v)):'';x.classList.remove('bad')})}
 document.querySelectorAll('.dtx').forEach(x=>{
 x.addEventListener('change',()=>{const r=parseD(x.value);if(r===null){x.classList.add('bad');return}x.classList.remove('bad');$(x.dataset.d).value=r;calc();save();x.value=r?ds(D(r)):''});
 x.addEventListener('blur',()=>{if(!x.classList.contains('bad'))syncD()})});
