@@ -147,8 +147,8 @@ button.b:disabled{opacity:.6;cursor:wait}
   <form class="gbox" id="gform" autocomplete="off">
     <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
     <h2>Password required</h2>
-    <p>Enter the 10-digit password to open the calculator.</p>
-    <input id="gpw" type="password" inputmode="numeric" aria-label="10-digit password" placeholder="10 digits">
+    <p>Enter the password to open the calculator.</p>
+    <input id="gpw" type="password" inputmode="numeric" aria-label="Password" placeholder="Password">
     <button type="submit" class="b">Open calculator</button>
     <p class="gerr" id="gerr" aria-live="polite"></p>
   </form>
@@ -275,7 +275,7 @@ button.b:disabled{opacity:.6;cursor:wait}
   pw.addEventListener('input',function(){pw.value=pw.value.replace(/\D/g,'').slice(0,10);er.textContent=''});
   document.getElementById('gform').addEventListener('submit',function(e){e.preventDefault();
     if(/^\d{10}$/.test(pw.value)){try{localStorage.setItem(K,'1')}catch(x){}open()}
-    else{er.textContent='The password must be exactly 10 digits.';pw.focus()}});
+    else{er.textContent='Incorrect password.';pw.focus()}});
   if(!ok)pw.focus();
 })();
 </script>
