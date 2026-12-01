@@ -40,9 +40,9 @@ th{background:var(--hb);font-size:12px;text-transform:uppercase;text-align:cente
 .c{text-align:center}.r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .lbl{font-weight:700}
 .sheet .sub,.pv .sub{font-weight:400;color:var(--mut);font-size:12px}
-input,select{width:100%;font:700 16px Lato,Calibri,Arial,sans-serif;color:var(--ink);background:var(--inp);border:1px solid transparent;border-radius:3px;padding:6px 6px;min-height:40px;text-align:center}
+input,select,textarea{width:100%;font:700 16px Lato,Calibri,Arial,sans-serif;color:var(--ink);background:var(--inp);border:1px solid transparent;border-radius:3px;padding:6px 6px;min-height:40px;text-align:center}
 td.in{padding:3px}
-input:focus,select:focus,button:focus-visible{outline:2px solid var(--acc);outline-offset:0}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--acc);outline-offset:0}
 input[type=number]{-moz-appearance:textfield}
 input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;margin-bottom:14px}
@@ -77,6 +77,7 @@ button:hover{filter:brightness(1.08)}
 .ref code{font:13px/1.4 Consolas,"Courier New",monospace;background:var(--hb);padding:1px 4px;border-radius:3px;overflow-wrap:anywhere}
 .ref p{color:var(--mut);margin:12px 0 0}
 [hidden]{display:none!important}
+textarea.wtx{display:block;resize:none;overflow:hidden;line-height:1.25;padding:9px 6px;white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal}
 .dw{position:relative;display:block}
 .dw .dtx{padding-right:34px}
 .dw .dtx.bad{outline:2px solid var(--neg);outline-offset:-2px}
@@ -115,7 +116,7 @@ button.b:disabled{opacity:.6;cursor:wait}
 @media(min-width:681px){.two td{height:44px}.two td.in{padding:3px}.two input{font-size:13.5px;min-height:36px;padding:4px 6px}.stack .dw .dtx{font-size:14px}}
 .pv .two td{height:auto}
 @media print{@page{size:A4;margin:8mm}body{background:#fff}.fswrap,.top,.pagehead,body>footer{display:none!important}#pv{display:block}#pv.pv{width:auto}}
-@media(min-width:681px){.stack input{font-size:14px}}
+@media(min-width:681px){.stack input,.stack textarea{font-size:14px}}
 @media(max-width:680px){.te col:nth-child(1){width:31%!important}.te col:nth-child(2){width:31%!important}.te col:nth-child(3){width:38%!important}.te td{font-size:13px;padding:6px 5px}.te input{font-size:16px}}
 @media(max-width:680px){
 .two{grid-template-columns:minmax(0,1fr);gap:14px}
@@ -177,7 +178,7 @@ button.b:disabled{opacity:.6;cursor:wait}
 <table class="blk band stack">
 <thead><tr><th colspan="5">EMPLOYEE DETAILS</th></tr>
 <tr class="ch"><th>ID. NO.</th><th>NAME</th><th>DESIGNATION</th><th>JOINING DATE</th><th>END DATE</th></tr></thead>
-<tbody><tr><td class="in" data-l="ID. No."><input id="eid"></td><td class="in" data-l="Name"><input id="nm"></td><td class="in" data-l="Designation"><input id="des"></td><td class="in" data-l="Joining date"><span class="dw"><input class="dtx" data-d="doj" placeholder="DD-MMM-YY" autocomplete="off" aria-label="Joining date (DD-MMM-YY)"><button type="button" class="dcal" data-d="doj" aria-label="Pick joining date"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></button><input id="doj" type="date" class="dnat" tabindex="-1" aria-hidden="true"></span></td><td class="in" data-l="End date"><span class="dw"><input class="dtx" data-d="lwd" placeholder="DD-MMM-YY" autocomplete="off" aria-label="End date (DD-MMM-YY)"><button type="button" class="dcal" data-d="lwd" aria-label="Pick end date"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></button><input id="lwd" type="date" class="dnat" tabindex="-1" aria-hidden="true"></span></td></tr></tbody>
+<tbody><tr><td class="in" data-l="ID. No."><textarea id="eid" class="wtx" rows="1" aria-label="ID. No."></textarea></td><td class="in" data-l="Name"><textarea id="nm" class="wtx" rows="1" aria-label="Name"></textarea></td><td class="in" data-l="Designation"><textarea id="des" class="wtx" rows="1" aria-label="Designation"></textarea></td><td class="in" data-l="Joining date"><span class="dw"><input class="dtx" data-d="doj" placeholder="DD-MMM-YY" autocomplete="off" aria-label="Joining date (DD-MMM-YY)"><button type="button" class="dcal" data-d="doj" aria-label="Pick joining date"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></button><input id="doj" type="date" class="dnat" tabindex="-1" aria-hidden="true"></span></td><td class="in" data-l="End date"><span class="dw"><input class="dtx" data-d="lwd" placeholder="DD-MMM-YY" autocomplete="off" aria-label="End date (DD-MMM-YY)"><button type="button" class="dcal" data-d="lwd" aria-label="Pick end date"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></button><input id="lwd" type="date" class="dnat" tabindex="-1" aria-hidden="true"></span></td></tr></tbody>
 </table>
 
 <table class="blk band stack">
@@ -284,11 +285,11 @@ button.b:disabled{opacity:.6;cursor:wait}
   var pw=document.getElementById('gpw'),er=document.getElementById('gerr');
   function show(t){if(ok)return;last=t||null;er.textContent='';pw.value='';gate.hidden=false;setTimeout(function(){pw.focus()},0)}
   function hide(){gate.hidden=true}
-  function block(e){if(ok)return;e.preventDefault();e.stopPropagation();var t=e.target.closest('input,select,button');if(t&&e.type==='focusin')t.blur();show(t)}
+  function block(e){if(ok)return;e.preventDefault();e.stopPropagation();var t=e.target.closest('input,select,textarea,button');if(t&&e.type==='focusin')t.blur();show(t)}
   ['mousedown','click','focusin','keydown'].forEach(function(ev){form.addEventListener(ev,block,true)});
   pw.addEventListener('input',function(){pw.value=pw.value.replace(/\D/g,'').slice(0,10);er.textContent=''});
   document.getElementById('gform').addEventListener('submit',function(e){e.preventDefault();
-    if(/^\d{10}$/.test(pw.value)){ok=true;try{localStorage.setItem(K,'1')}catch(x){}hide();if(last&&last.matches('input,select'))last.focus()}
+    if(/^\d{10}$/.test(pw.value)){ok=true;try{localStorage.setItem(K,'1')}catch(x){}hide();if(last&&last.matches('input,select,textarea'))last.focus()}
     else{er.textContent='Incorrect password.';pw.focus()}});
   document.getElementById('gx').addEventListener('click',hide);
   gate.addEventListener('click',function(e){if(e.target===gate)hide()});
@@ -395,7 +396,7 @@ if(el.type==='date')return v?ds(D(v)):'';if(el.type==='month')return ml(v);
 if(el.type==='number'){if(v==='')return el.id==='gunp'?($('unp').value||'-'):'-';return MONEY.has(el.id)?f(num(v)):v}return v};
 function snap(){
 const src=$('f'),c=src.cloneNode(true);c.removeAttribute('id');
-const si=[...src.querySelectorAll('input,select')],ci=[...c.querySelectorAll('input,select')];
+const si=[...src.querySelectorAll('input,select,textarea')],ci=[...c.querySelectorAll('input,select,textarea')];
 c.querySelectorAll('tr').forEach(r=>r.style.height='');si.forEach((el,i)=>{if(el.classList.contains('dtx')||el.type==='hidden'){ci[i].remove();return}const sp=document.createElement('span');sp.className='pvv';sp.textContent=shown(el);sp.style.textAlign=getComputedStyle(el).textAlign;ci[i].replaceWith(sp)});
 c.querySelectorAll('.bar,.note,.msg,.warn,.set,.dcal').forEach(e=>e.remove());
 c.querySelectorAll('.stack,.te').forEach(e=>e.classList.remove('stack','te'));
@@ -434,7 +435,10 @@ function eqRows(root){const t=root.querySelectorAll('.two > table');if(t.length!
 A.concat(B).forEach(r=>r.style.height='');if(root===document&&innerWidth<=680)return;
 A.forEach((r,i)=>{const s=B[i];if(!s)return;const h=Math.max(r.getBoundingClientRect().height,s.getBoundingClientRect().height);r.style.height=s.style.height=h+'px'})}
 addEventListener('resize',()=>eqRows(document));
-function syncD(){document.querySelectorAll('.dtx').forEach(x=>{if(document.activeElement===x)return;const v=$(x.dataset.d).value;x.value=v?ds(D(v)):'';x.classList.remove('bad')})}
+function fitT(){document.querySelectorAll('textarea.wtx').forEach(t=>{t.style.height='auto';t.style.height=t.scrollHeight+'px'})}
+addEventListener('resize',fitT);
+document.querySelectorAll('textarea.wtx').forEach(t=>{t.addEventListener('input',()=>{if(/[\r\n]/.test(t.value))t.value=t.value.replace(/[\r\n]+/g,' ');fitT()});t.addEventListener('keydown',e=>{if(e.key==='Enter')e.preventDefault()})});
+function syncD(){fitT();document.querySelectorAll('.dtx').forEach(x=>{if(document.activeElement===x)return;const v=$(x.dataset.d).value;x.value=v?ds(D(v)):'';x.classList.remove('bad')})}
 document.querySelectorAll('.dtx').forEach(x=>{
 x.addEventListener('change',()=>{const r=parseD(x.value);if(r===null){x.classList.add('bad');return}x.classList.remove('bad');$(x.dataset.d).value=r;calc();save();x.value=r?ds(D(r)):''});
 x.addEventListener('blur',()=>{if(!x.classList.contains('bad'))syncD()})});
