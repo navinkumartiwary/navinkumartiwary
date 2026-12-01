@@ -343,7 +343,7 @@ function calc(){
 const g=id=>$(id).value;
 const bas=num(g('bas')),tot=bas+num(g('hra'))+num(g('tra'))+num(g('mob'))+num(g('oth'));
 $('tot').textContent=tot?f(tot):'-';
-const why=g('why');$('gwhy').textContent=why;$('abw').hidden=why!=='ABSCONDING';
+const why=g('why');$('gwhy').textContent=why;$('abw').hidden=true;
 const doj=D(g('doj')),lwd=D(g('lwd'));
 const lfrom=doj;$('lfrom').value=g('doj');$('lstart').textContent=ds(doj);
 $('lend').textContent=ds(lwd);$('gst').textContent=ds(doj);$('gen').textContent=ds(lwd);
@@ -361,7 +361,7 @@ $('lsal').textContent=aed(ls);$('lsal').classList.toggle('neg',ls<0);
 const gu=unp;$('gunp').value='';$('gunpv').textContent=g('unp').trim()===''?'-':dz(g('unp'));
 let gw=0,d1=0,d2=0,gd=0,ga=0,capped=false;
 if(ok){gw=Math.round((lwd-doj)/DAY)+1-gu;d1=gw<1825?r2(21/365*gw):0;d2=gw>=1825?(21/365)*1825+(gw-1825)*(30/365):0;
-gd=((why==='ABSCONDING'&&g('abg')==='nil')||gw<365)?0:Math.max(d1,d2);ga=r2(bas/30*gd);if(ga>bas*24){ga=r2(bas*24);capped=true}}
+gd=(why==='ABSCONDING'||gw<365)?0:Math.max(d1,d2);ga=r2(bas/30*gd);if(ga>bas*24){ga=r2(bas*24);capped=true}}
 $('gwork').textContent=dys(gw,1);$('gd1').textContent=d1?d1.toFixed(2):'-';$('gd2').textContent=dys(d2);$('gdays').textContent=dys(gd);
 $('gamt').textContent=aed(ga)+(capped?' (capped)':'');
 
