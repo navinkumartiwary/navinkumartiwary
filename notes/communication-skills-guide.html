@@ -187,9 +187,29 @@
     .cg .q .why { display: block; }
     .cg a { color: var(--ink); text-decoration: none; }
   }
+
+  /* Site bar: links back to the main website */
+  .sitebar { background: #0b1f3a; }
+  .sitebar .in { max-width: 900px; margin: 0 auto; padding: 10px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+  .sitebar a { color: #fff; text-decoration: none; font-size: 14.5px; font-weight: 600; opacity: .9; }
+  .sitebar a:hover { opacity: 1; text-decoration: underline; }
+  .sitebar .brand { font-size: 16px; font-weight: 800; opacity: 1; }
+  .sitebar .brand span { color: #7fd6c4; }
+  .sitebar nav { display: flex; gap: 6px 18px; flex-wrap: wrap; }
+  @media print { .sitebar { display: none; } }
 </style>
 </head>
 <body>
+<div class="sitebar"><div class="in">
+  <a class="brand" href="../index.html"><span>Navin</span> Kumar Tiwary</a>
+  <nav aria-label="Site">
+    <a href="../index.html">Home</a>
+    <a href="../index.html#notes">Notes</a>
+    <a href="../blog/index.html">Articles</a>
+    <a href="../tools/gratuity-calculator.html">Gratuity Calculator</a>
+    <a href="../index.html#contact">Contact</a>
+  </nav>
+</div></div>
 <div class="cg">
 
   <header class="hero" id="top">
