@@ -77,6 +77,12 @@ button:hover{filter:brightness(1.08)}
 .ref code{font:13px/1.4 Consolas,"Courier New",monospace;background:var(--hb);padding:1px 4px;border-radius:3px;overflow-wrap:anywhere}
 .ref p{color:var(--mut);margin:12px 0 0}
 [hidden]{display:none!important}
+.dw{position:relative;display:block}
+.dw .dtx{padding-right:34px}
+.dw .dtx.bad{outline:2px solid var(--neg);outline-offset:-2px}
+.dcal{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:30px;height:30px;border:0;background:transparent;color:var(--ink);cursor:pointer;padding:0;display:grid;place-items:center;border-radius:4px}
+.dcal:hover{background:rgba(0,0,0,.06)}
+input.dnat{position:absolute;right:0;bottom:0;width:1px;height:1px;min-height:0;padding:0;border:0;opacity:0;pointer-events:none}
 .gate{position:fixed;inset:0;z-index:100;background:rgba(14,31,69,.55);display:flex;align-items:center;justify-content:center;padding:16px}
 .gbox{position:relative;width:100%}
 .gx{position:absolute;top:8px;right:10px;border:0;background:none;font-size:26px;line-height:1;color:#6A7487;cursor:pointer;padding:4px 8px}
@@ -169,7 +175,7 @@ button.b:disabled{opacity:.6;cursor:wait}
 <table class="blk band stack">
 <thead><tr><th colspan="5">EMPLOYEE DETAILS</th></tr>
 <tr class="ch"><th>ID. NO.</th><th>NAME</th><th>DESIGNATION</th><th>JOINING DATE</th><th>END DATE</th></tr></thead>
-<tbody><tr><td class="in" data-l="ID. No."><input id="eid"></td><td class="in" data-l="Name"><input id="nm"></td><td class="in" data-l="Designation"><input id="des"></td><td class="in" data-l="Joining date"><input id="doj" type="date"></td><td class="in" data-l="End date"><input id="lwd" type="date"></td></tr></tbody>
+<tbody><tr><td class="in" data-l="ID. No."><input id="eid"></td><td class="in" data-l="Name"><input id="nm"></td><td class="in" data-l="Designation"><input id="des"></td><td class="in" data-l="Joining date"><span class="dw"><input class="dtx" data-d="doj" placeholder="DD-MMM-YY" autocomplete="off" aria-label="Joining date (DD-MMM-YY)"><button type="button" class="dcal" data-d="doj" aria-label="Pick joining date"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></button><input id="doj" type="date" class="dnat" tabindex="-1" aria-hidden="true"></span></td><td class="in" data-l="End date"><span class="dw"><input class="dtx" data-d="lwd" placeholder="DD-MMM-YY" autocomplete="off" aria-label="End date (DD-MMM-YY)"><button type="button" class="dcal" data-d="lwd" aria-label="Pick end date"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></button><input id="lwd" type="date" class="dnat" tabindex="-1" aria-hidden="true"></span></td></tr></tbody>
 </table>
 
 <table class="blk band stack">
@@ -182,7 +188,7 @@ button.b:disabled{opacity:.6;cursor:wait}
 <table>
 <thead><tr><th colspan="2">I.&nbsp; LEAVE CALCULATION</th></tr></thead>
 <tbody>
-<tr><td>Start Date</td><td class="in"><input id="lfrom" type="date" title="Defaults to joining date"></td></tr>
+<tr><td>Start Date</td><td class="in"><span class="dw"><input class="dtx" data-d="lfrom" placeholder="DD-MMM-YY" autocomplete="off" aria-label="Leave start date (DD-MMM-YY)" title="Defaults to joining date"><button type="button" class="dcal" data-d="lfrom" aria-label="Pick leave start date"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></button><input id="lfrom" type="date" class="dnat" tabindex="-1" aria-hidden="true"></span></td></tr>
 <tr><td>End Date</td><td class="c" id="lend">-</td></tr>
 <tr><td>Prev. Paid Leaves Taken:</td><td class="in"><input id="ltak" type="number" step="0.5" inputmode="decimal"></td></tr>
 <tr><td>Unpaid Days (if any):</td><td class="in"><input id="unp" type="number" step="0.5" inputmode="decimal"></td></tr>
@@ -301,7 +307,7 @@ const dys=(v,p=2)=>v?v.toFixed(p)+' Days':'-';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const D=s=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(s||''))return NaN;const[y,m,d]=s.split('-').map(Number);return Date.UTC(y,m-1,d)};
 const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-const ds=t=>{if(isNaN(t))return '-';const d=new Date(t);return d.getUTCDate()+'-'+MON[d.getUTCMonth()]+'-'+String(d.getUTCFullYear()).slice(2)};
+const ds=t=>{if(isNaN(t))return '-';const d=new Date(t);return String(d.getUTCDate()).padStart(2,'0')+'-'+MON[d.getUTCMonth()]+'-'+String(d.getUTCFullYear()).slice(2)};
 const ml=s=>{if(!/^\d{4}-\d{2}$/.test(s||''))return '';const[y,m]=s.split('-').map(Number);return MON[m-1]+'-'+y};
 const mdays=s=>{if(!/^\d{4}-\d{2}$/.test(s||''))return 30;const[y,m]=s.split('-').map(Number);return new Date(Date.UTC(y,m,0)).getUTCDate()};
 const ids=Object.keys(DEF);
@@ -368,6 +374,7 @@ $('t3d').textContent=months.join(' , ')||'-';$('t3').textContent=aed(bs);
 const gt=r2(ls+ga+bs+oe-dd),net=Math.ceil(r2(gt*4)-1e-9)/4;
 $('gt').textContent=aed(gt);$('net').textContent=aed(net);$('rnd').textContent=net!==gt?`rounded up from ${f(gt)}`:'';
 last={g,tot,bas,why,doj,lwd,ltd,ls,gd,ga,months,bs,oe,dd,gt,net,T};
+syncD();
 }
 
 function text(){const L=last,g=L.g;if(!g)return '';const out=['FINAL SETTLEMENT CALCULATOR',`Reason\t${L.why}`,`ID. No.\t${g('eid')}`,`Name\t${g('nm')}`,`Designation\t${g('des')}`,`Joining date\t${ds(L.doj)}`,`End date\t${ds(L.lwd)}`,`Basic\t${f(L.bas)}`,`Total salary\t${f(L.tot)}`,'',
@@ -388,15 +395,15 @@ if(el.type==='number'){if(v==='')return el.id==='gunp'?($('unp').value||'-'):'-'
 function snap(){
 const src=$('f'),c=src.cloneNode(true);c.removeAttribute('id');
 const si=[...src.querySelectorAll('input,select')],ci=[...c.querySelectorAll('input,select')];
-si.forEach((el,i)=>{const sp=document.createElement('span');sp.className='pvv';sp.textContent=shown(el);sp.style.textAlign=getComputedStyle(el).textAlign;ci[i].replaceWith(sp)});
-c.querySelectorAll('.bar,.note,.msg,.warn,.set').forEach(e=>e.remove());
+si.forEach((el,i)=>{if(el.classList.contains('dtx')){ci[i].remove();return}const sp=document.createElement('span');sp.className='pvv';sp.textContent=shown(el);sp.style.textAlign=getComputedStyle(el).textAlign;ci[i].replaceWith(sp)});
+c.querySelectorAll('.bar,.note,.msg,.warn,.set,.dcal').forEach(e=>e.remove());
 c.querySelectorAll('.stack,.te').forEach(e=>e.classList.remove('stack','te'));
 const sal=c.querySelector('.sal');sal.querySelector('colgroup col:last-child').remove();
 sal.querySelectorAll('thead tr th:last-child,tbody tr td:last-child').forEach(e=>e.remove());
 const ft=sal.querySelector('tfoot td[colspan]');ft.colSpan=1;ft.textContent='';
 [...sal.tBodies[0].rows].forEach((tr,i)=>{const r=rows[i];if(r&&!r.m&&!num(r.d)&&!num(r.n)&&!num(r.e)&&!num(r.h)&&sal.tBodies[0].rows.length>1)tr.remove()});
 const foot=document.createElement('div');foot.className='foot';foot.innerHTML='<span>Prepared by</span><span>Checked by</span><span>Approved by</span><span>Employee signature</span>';c.appendChild(foot);
-const st=document.createElement('div');st.className='stamp';const now=new Date();st.textContent='Printed on '+now.getDate()+'-'+MON[now.getMonth()]+'-'+now.getFullYear();c.appendChild(st);
+const st=document.createElement('div');st.className='stamp';const now=new Date();st.textContent='Printed on '+String(now.getDate()).padStart(2,'0')+'-'+MON[now.getMonth()]+'-'+String(now.getFullYear()).slice(2);c.appendChild(st);
 const w=document.createElement('div');w.className='pv';w.appendChild(c);return w}
 const say=t=>{$('msg').textContent=t};
 const fname=()=>{const g=id=>$(id).value.trim();const b=['Final Settlement',g('nm'),g('eid')].filter(Boolean).join(' - ').replace(/[\\/:*?"<>|]+/g,' ');return b+'.pdf'};
@@ -418,6 +425,15 @@ $('pdf').addEventListener('click',()=>savePdf());
 $('pr').addEventListener('click',()=>{let fired=false;const on=()=>{fired=true};addEventListener('beforeprint',on,{once:true});
 try{window.print()}catch(e){}
 setTimeout(()=>{removeEventListener('beforeprint',on);if(!fired)savePdf('Printing is blocked in this browser, so saving a PDF instead. ')},700)});
+const MI={jan:0,feb:1,mar:2,apr:3,may:4,jun:5,jul:6,aug:7,sep:8,oct:9,nov:10,dec:11};
+function parseD(s){s=s.trim();if(!s)return '';let d,mo,y,m=s.match(/^(\d{1,2})[\s\-\/.]*([A-Za-z]{3,9})[\s\-\/.,]*(\d{2}|\d{4})$/);
+if(m){d=+m[1];mo=MI[m[2].slice(0,3).toLowerCase()];y=+m[3]}else{m=s.match(/^(\d{1,2})[\-\/.\s](\d{1,2})[\-\/.\s](\d{2}|\d{4})$/);if(!m)return null;d=+m[1];mo=+m[2]-1;y=+m[3]}
+if(mo==null||mo<0||mo>11)return null;if(y<100)y+=y>50?1900:2000;const t=new Date(Date.UTC(y,mo,d));if(t.getUTCDate()!==d||t.getUTCMonth()!==mo)return null;return t.toISOString().slice(0,10)}
+function syncD(){document.querySelectorAll('.dtx').forEach(x=>{if(document.activeElement===x)return;const v=$(x.dataset.d).value;x.value=v?ds(D(v)):'';x.classList.remove('bad')})}
+document.querySelectorAll('.dtx').forEach(x=>{
+x.addEventListener('change',()=>{const r=parseD(x.value);if(r===null){x.classList.add('bad');return}x.classList.remove('bad');$(x.dataset.d).value=r;calc();save();x.value=r?ds(D(r)):''});
+x.addEventListener('blur',()=>{if(!x.classList.contains('bad'))syncD()})});
+document.querySelectorAll('.dcal').forEach(b=>b.addEventListener('click',()=>{const n=$(b.dataset.d);try{n.showPicker()}catch(e){n.focus()}}));
 load();drawRows();calc();
 }
 </script>
