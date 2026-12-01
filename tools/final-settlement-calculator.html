@@ -113,6 +113,7 @@ button.b:disabled{opacity:.6;cursor:wait}
 .pv .foot span{border-top:1px solid #1b1b1b;padding-top:4px;width:22%;text-align:center}
 .pv .stamp{font-size:11px;color:#555b63;margin-top:10px;font-weight:400}
 @media(min-width:681px){.two td{height:44px}.two td.in{padding:3px}.two input{font-size:13.5px;min-height:36px;padding:4px 6px}.stack .dw .dtx{font-size:14px}}
+.pv .two td{height:auto}
 @media print{@page{size:A4;margin:8mm}body{background:#fff}.fswrap,.top,.pagehead,body>footer{display:none!important}#pv{display:block}#pv.pv{width:auto}}
 @media(min-width:681px){.stack input{font-size:14px}}
 @media(max-width:680px){.te col:nth-child(1){width:31%!important}.te col:nth-child(2){width:31%!important}.te col:nth-child(3){width:38%!important}.te td{font-size:13px;padding:6px 5px}.te input{font-size:16px}}
@@ -189,7 +190,7 @@ button.b:disabled{opacity:.6;cursor:wait}
 <table>
 <thead><tr><th colspan="2">I.&nbsp; LEAVE CALCULATION</th></tr></thead>
 <tbody>
-<tr><td>Start Date</td><td class="in"><span class="dw"><input class="dtx" data-d="lfrom" placeholder="DD-MMM-YY" autocomplete="off" aria-label="Leave start date (DD-MMM-YY)" title="Defaults to joining date"><button type="button" class="dcal" data-d="lfrom" aria-label="Pick leave start date"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></button><input id="lfrom" type="date" class="dnat" tabindex="-1" aria-hidden="true"></span></td></tr>
+<tr><td>Start Date</td><td class="c"><span id="lstart">-</span><input type="hidden" id="lfrom"></td></tr>
 <tr><td>End Date</td><td class="c" id="lend">-</td></tr>
 <tr><td>Prev. Paid Leaves Taken:</td><td class="in"><input id="ltak" type="number" step="0.5" inputmode="decimal"></td></tr>
 <tr><td>Unpaid Days (if any):</td><td class="in"><input id="unp" type="number" step="0.5" inputmode="decimal"></td></tr>
@@ -336,8 +337,7 @@ const bas=num(g('bas')),tot=bas+num(g('hra'))+num(g('tra'))+num(g('mob'))+num(g(
 $('tot').textContent=tot?f(tot):'-';
 const why=g('why');$('gwhy').textContent=why;$('abw').hidden=why!=='ABSCONDING';
 const doj=D(g('doj')),lwd=D(g('lwd'));
-let lfrom=D(g('lfrom'));if(isNaN(lfrom))lfrom=doj;
-if(g('doj')&&(g('lfrom')===''||g('lfrom')===prevDoj)){$('lfrom').value=g('doj');lfrom=doj}prevDoj=g('doj');
+const lfrom=doj;$('lfrom').value=g('doj');$('lstart').textContent=ds(doj);
 $('lend').textContent=ds(lwd);$('gst').textContent=ds(doj);$('gen').textContent=ds(lwd);
 const ok=!isNaN(doj)&&!isNaN(lwd)&&lwd>=doj;
 
@@ -396,7 +396,7 @@ if(el.type==='number'){if(v==='')return el.id==='gunp'?($('unp').value||'-'):'-'
 function snap(){
 const src=$('f'),c=src.cloneNode(true);c.removeAttribute('id');
 const si=[...src.querySelectorAll('input,select')],ci=[...c.querySelectorAll('input,select')];
-si.forEach((el,i)=>{if(el.classList.contains('dtx')){ci[i].remove();return}const sp=document.createElement('span');sp.className='pvv';sp.textContent=shown(el);sp.style.textAlign=getComputedStyle(el).textAlign;ci[i].replaceWith(sp)});
+si.forEach((el,i)=>{if(el.classList.contains('dtx')||el.type==='hidden'){ci[i].remove();return}const sp=document.createElement('span');sp.className='pvv';sp.textContent=shown(el);sp.style.textAlign=getComputedStyle(el).textAlign;ci[i].replaceWith(sp)});
 c.querySelectorAll('.bar,.note,.msg,.warn,.set,.dcal').forEach(e=>e.remove());
 c.querySelectorAll('.stack,.te').forEach(e=>e.classList.remove('stack','te'));
 const sal=c.querySelector('.sal');sal.querySelector('colgroup col:last-child').remove();
