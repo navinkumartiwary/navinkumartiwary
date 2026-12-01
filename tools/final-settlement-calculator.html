@@ -351,7 +351,7 @@ $('lwork').textContent=dys(lw,1);$('le1').textContent=dys(e1);$('le2').textConte
 $('lsal').textContent=aed(ls);$('lsal').classList.toggle('neg',ls<0);
 
 // II. gratuity
-const gu=unp;$('gunp').value='';$('gunpv').textContent=unp?dys(unp,1):'-';
+const gu=unp;$('gunp').value='';$('gunpv').textContent=g('unp').trim()===''?'-':g('unp').trim();
 let gw=0,d1=0,d2=0,gd=0,ga=0,capped=false;
 if(ok){gw=Math.round((lwd-doj)/DAY)+1-gu;d1=gw<1825?r2(21/365*gw):0;d2=gw>=1825?(21/365)*1825+(gw-1825)*(30/365):0;
 gd=((why==='ABSCONDING'&&g('abg')==='nil')||gw<365)?0:Math.max(d1,d2);ga=r2(bas/30*gd);if(ga>bas*24){ga=r2(bas*24);capped=true}}
