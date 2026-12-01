@@ -230,7 +230,7 @@ button.b:disabled{opacity:.6;cursor:wait}
 <colgroup><col style="width:17%"><col style="width:10%"><col style="width:10%"><col style="width:10%"><col style="width:10%"><col style="width:21%"><col style="width:16%"><col style="width:6%"></colgroup>
 <thead><tr><th>MONTH / PERIOD</th><th>DAYS PAYABLE</th><th>NORMAL O/T HRS</th><th>EXTRA O/T HRS</th><th>HOLIDAY O/T HRS</th><th>AMOUNT</th><th>REMARKS</th><th><span class="sub">Del</span></th></tr></thead>
 <tbody id="rows"></tbody>
-<tfoot><tr class="tot"><td class="c">TOTAL</td><td class="c" id="td">-</td><td class="c" id="tn">-</td><td class="c" id="te">-</td><td class="c" id="th">-</td><td class="r" id="ta">-</td><td colspan="2" class="in"><button type="button" class="b g" id="addr" style="width:100%;min-height:36px">+ Add month</button></td></tr></tfoot>
+<tfoot><tr class="tot"><td class="c" colspan="5">TOTAL<span hidden id="td"></span><span hidden id="tn"></span><span hidden id="te"></span><span hidden id="th"></span></td><td class="r" id="ta">-</td><td colspan="2" class="in"><button type="button" class="b g" id="addr" style="width:100%;min-height:36px">+ Add month</button></td></tr></tfoot>
 </table></div>
 
 <table class="blk te">
@@ -416,7 +416,7 @@ c.querySelectorAll('.bar,.note,.msg,.warn,.set,.dcal,.mcal').forEach(e=>e.remove
 c.querySelectorAll('.stack,.te').forEach(e=>e.classList.remove('stack','te'));
 const sal=c.querySelector('.sal');sal.querySelector('colgroup col:last-child').remove();
 sal.querySelectorAll('thead tr th:last-child,tbody tr td:last-child').forEach(e=>e.remove());
-const ft=sal.querySelector('tfoot td[colspan]');ft.colSpan=1;ft.textContent='';
+const ft=sal.querySelector('tfoot td:last-child');ft.colSpan=1;ft.textContent='';
 [...sal.tBodies[0].rows].forEach((tr,i)=>{const r=rows[i];if(r&&!r.m&&!num(r.d)&&!num(r.n)&&!num(r.e)&&!num(r.h)&&sal.tBodies[0].rows.length>1)tr.remove()});
 const foot=document.createElement('div');foot.className='foot';foot.innerHTML='<span>Prepared by</span><span>Checked by</span><span>Approved by</span><span>Employee signature</span>';c.appendChild(foot);
 const st=document.createElement('div');st.className='stamp';const now=new Date();st.textContent='Printed on '+String(now.getDate()).padStart(2,'0')+'-'+MON[now.getMonth()]+'-'+String(now.getFullYear()).slice(2);c.appendChild(st);
