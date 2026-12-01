@@ -77,6 +77,7 @@ button:hover{filter:brightness(1.08)}
 .ref code{font:13px/1.4 Consolas,"Courier New",monospace;background:var(--hb);padding:1px 4px;border-radius:3px;overflow-wrap:anywhere}
 .ref p{color:var(--mut);margin:12px 0 0}
 [hidden]{display:none!important}
+.pv .sheet{padding:16px 18px}.pv .title{font-size:20px;padding:5px;margin-bottom:10px}.pv .blk,.pv .two{margin-bottom:9px}.pv td,.pv th{padding:3px 6px}.pv .band th{padding:4px}.pv .pvv{padding:2px 4px;min-height:1.3em}.pv .foot{margin-top:56px!important}.pv .stamp{margin-top:6px}
 .rnd{display:none!important}
 .sal small.cx{display:block;font-weight:400;color:var(--mut);font-size:10px;line-height:1.3;margin:4px 0 2px;text-align:center;white-space:normal;overflow-wrap:anywhere}
 .sal small.cx:empty{display:none}
@@ -123,7 +124,7 @@ button.b:disabled{opacity:.6;cursor:wait}
 .pv .stamp{font-size:11px;color:#555b63;margin-top:10px;font-weight:400}
 @media(min-width:681px){.two td{height:44px}.two td.in{padding:3px}.two input{font-size:13.5px;min-height:36px;padding:4px 6px}.stack .dw .dtx{font-size:14px}}
 .pv .two td{height:auto}
-@media print{@page{size:A4;margin:8mm}#pv{zoom:.76}body{background:#fff}.fswrap,.top,.pagehead,body>footer{display:none!important}#pv{display:block}#pv.pv{width:auto}}
+@media print{@page{size:A4;margin:8mm}body{background:#fff}.fswrap,.top,.pagehead,body>footer{display:none!important}#pv{display:block}#pv.pv{width:auto}}
 @media(min-width:681px){.stack input,.stack textarea{font-size:14px}}
 @media(max-width:680px){.te col:nth-child(1){width:31%!important}.te col:nth-child(2){width:31%!important}.te col:nth-child(3){width:38%!important}.te td{font-size:13px;padding:6px 5px}.te input{font-size:16px}}
 @media(max-width:680px){
@@ -424,7 +425,7 @@ const say=t=>{$('msg').textContent=t};
 const fname=()=>{const g=id=>$(id).value.trim();const b=['Final Settlement',g('nm'),g('eid')].filter(Boolean).join(' - ').replace(/[\\/:*?"<>|]+/g,' ');return b+'.pdf'};
 async function makePdf(){
 if(!window.jspdf||!window.html2canvas)throw new Error('lib');
-const w=snap();w.style.cssText='position:fixed;left:-10000px;top:0';document.body.appendChild(w);eqRows(w);
+const w=snap();w.style.cssText='position:fixed;left:-10000px;top:0';document.body.appendChild(w);eqRows(w);{const T=(841.89-44)/(595.28-44);let W=794;while(w.offsetHeight/W>T&&W<1400){W+=20;w.style.width=W+'px';eqRows(w)}}
 try{if(document.fonts&&document.fonts.ready)await document.fonts.ready;
 const cv=await window.html2canvas(w,{scale:2,backgroundColor:'#ffffff',useCORS:true,logging:false});
 const doc=new window.jspdf.jsPDF({unit:'pt',format:'a4'});const PW=595.28,PH=841.89,M=22;
@@ -434,7 +435,7 @@ async function savePdf(lead){const b=$('pdf');b.disabled=true;say((lead||'')+'Pr
 try{const blob=await makePdf();const u=URL.createObjectURL(blob);const a=document.createElement('a');a.href=u;a.download=fname();document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);say('PDF saved.')}
 catch(e){const c=e&&e.code;say(e&&e.message==='lib'?'The PDF tools did not load. Check the connection and reload the page.':'Could not save the PDF.')}
 finally{b.disabled=false}}
-addEventListener('beforeprint',()=>{$('pv')?.remove();const w=snap();w.id='pv';w.style.cssText='display:block;position:absolute;left:-10000px;top:0;width:718px';document.body.appendChild(w);eqRows(w);w.style.cssText=''});
+addEventListener('beforeprint',()=>{$('pv')?.remove();const w=snap();w.id='pv';w.style.cssText='display:block;position:absolute;left:-10000px;top:0;width:718px';document.body.appendChild(w);eqRows(w);const hh=w.offsetHeight;w.style.cssText='';w.style.zoom=Math.min(1,1030/hh).toFixed(3)});
 addEventListener('afterprint',()=>{$('pv')?.remove()});
 $('pdf').addEventListener('click',()=>savePdf());
 $('pr').addEventListener('click',()=>{let fired=false;const on=()=>{fired=true};addEventListener('beforeprint',on,{once:true});
