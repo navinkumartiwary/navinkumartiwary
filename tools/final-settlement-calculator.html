@@ -311,7 +311,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const D=s=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(s||''))return NaN;const[y,m,d]=s.split('-').map(Number);return Date.UTC(y,m-1,d)};
 const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const ds=t=>{if(isNaN(t))return '-';const d=new Date(t);return String(d.getUTCDate()).padStart(2,'0')+'-'+MON[d.getUTCMonth()]+'-'+String(d.getUTCFullYear()).slice(2)};
-const ml=s=>{if(!/^\d{4}-\d{2}$/.test(s||''))return '';const[y,m]=s.split('-').map(Number);return MON[m-1]+'-'+y};
+const ml=s=>{if(!/^\d{4}-\d{2}$/.test(s||''))return '';const[y,m]=s.split('-').map(Number);return MON[m-1]+'-'+String(y).slice(2)};
 const mdays=s=>{if(!/^\d{4}-\d{2}$/.test(s||''))return 30;const[y,m]=s.split('-').map(Number);return new Date(Date.UTC(y,m,0)).getUTCDate()};
 const ids=Object.keys(DEF);
 let rows=[],last={},prevDoj='';
@@ -322,7 +322,7 @@ function save(){try{const v={};ids.forEach(k=>v[k]=$(k).value);localStorage.setI
 
 function drawRows(){
 $('rows').innerHTML=rows.map((r,i)=>`<tr data-i="${i}">
-<td class="in"><input type="month" data-k="m" value="${esc(r.m)}" aria-label="Month"></td>
+<td class="in"><span class="dw"><input class="mtx" value="${esc(r.m?ml(r.m):'')}" placeholder="MMM-YY" autocomplete="off" aria-label="Month (MMM-YY)"><button type="button" class="dcal mcal" aria-label="Pick month"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></button><input type="month" class="dnat mnat" data-k="m" value="${esc(r.m)}" tabindex="-1" aria-hidden="true"></span></td>
 <td class="in"><input type="number" step="0.5" inputmode="decimal" data-k="d" value="${esc(r.d)}" aria-label="Days payable"></td>
 <td class="in"><input type="number" step="0.25" inputmode="decimal" data-k="n" value="${esc(r.n)}" aria-label="Normal OT hours"></td>
 <td class="in"><input type="number" step="0.25" inputmode="decimal" data-k="e" value="${esc(r.e)}" aria-label="Extra OT hours"></td>
@@ -397,8 +397,8 @@ if(el.type==='number'){if(v==='')return el.id==='gunp'?($('unp').value||'-'):'-'
 function snap(){
 const src=$('f'),c=src.cloneNode(true);c.removeAttribute('id');
 const si=[...src.querySelectorAll('input,select,textarea')],ci=[...c.querySelectorAll('input,select,textarea')];
-c.querySelectorAll('tr').forEach(r=>r.style.height='');si.forEach((el,i)=>{if(el.classList.contains('dtx')||el.type==='hidden'){ci[i].remove();return}const sp=document.createElement('span');sp.className='pvv';sp.textContent=shown(el);sp.style.textAlign=getComputedStyle(el).textAlign;ci[i].replaceWith(sp)});
-c.querySelectorAll('.bar,.note,.msg,.warn,.set,.dcal').forEach(e=>e.remove());
+c.querySelectorAll('tr').forEach(r=>r.style.height='');si.forEach((el,i)=>{if(el.classList.contains('dtx')||el.classList.contains('mtx')||el.type==='hidden'){ci[i].remove();return}const sp=document.createElement('span');sp.className='pvv';sp.textContent=shown(el);sp.style.textAlign=getComputedStyle(el).textAlign;ci[i].replaceWith(sp)});
+c.querySelectorAll('.bar,.note,.msg,.warn,.set,.dcal,.mcal').forEach(e=>e.remove());
 c.querySelectorAll('.stack,.te').forEach(e=>e.classList.remove('stack','te'));
 const sal=c.querySelector('.sal');sal.querySelector('colgroup col:last-child').remove();
 sal.querySelectorAll('thead tr th:last-child,tbody tr td:last-child').forEach(e=>e.remove());
@@ -438,7 +438,13 @@ addEventListener('resize',()=>eqRows(document));
 function fitT(){document.querySelectorAll('textarea.wtx').forEach(t=>{t.style.height='auto';t.style.height=t.scrollHeight+'px'})}
 addEventListener('resize',fitT);
 document.querySelectorAll('textarea.wtx').forEach(t=>{t.addEventListener('input',()=>{if(/[\r\n]/.test(t.value))t.value=t.value.replace(/[\r\n]+/g,' ');fitT()});t.addEventListener('keydown',e=>{if(e.key==='Enter')e.preventDefault()})});
-function syncD(){fitT();document.querySelectorAll('.dtx').forEach(x=>{if(document.activeElement===x)return;const v=$(x.dataset.d).value;x.value=v?ds(D(v)):'';x.classList.remove('bad')})}
+function parseM(s){s=s.trim();if(!s)return '';let mo,y,m=s.match(/^([A-Za-z]{3,9})[\s\-\/.,]*(\d{2}|\d{4})$/);
+if(m){mo=MI[m[1].slice(0,3).toLowerCase()];y=+m[2]}else{m=s.match(/^(\d{1,2})[\-\/.\s](\d{2}|\d{4})$/);if(!m)return null;mo=+m[1]-1;y=+m[2]}
+if(mo==null||mo<0||mo>11)return null;if(y<100)y+=y>50?1900:2000;return y+'-'+String(mo+1).padStart(2,'0')}
+$('rows').addEventListener('change',e=>{const x=e.target;if(!x.classList.contains('mtx'))return;const tr=x.closest('tr'),i=+tr.dataset.i,r=parseM(x.value);
+if(r===null){x.value=rows[i].m?ml(rows[i].m):'';return}rows[i].m=r;tr.querySelector('.mnat').value=r;calc();save();x.value=r?ml(r):''});
+$('rows').addEventListener('click',e=>{const b=e.target.closest('.mcal');if(!b)return;const n=b.parentNode.querySelector('.mnat');try{n.showPicker()}catch(x){n.focus()}});
+function syncD(){fitT();document.querySelectorAll('#rows tr').forEach(tr=>{const x=tr.querySelector('.mtx');if(!x||document.activeElement===x)return;const r=rows[+tr.dataset.i];x.value=r&&r.m?ml(r.m):''});document.querySelectorAll('.dtx').forEach(x=>{if(document.activeElement===x)return;const v=$(x.dataset.d).value;x.value=v?ds(D(v)):'';x.classList.remove('bad')})}
 document.querySelectorAll('.dtx').forEach(x=>{
 x.addEventListener('change',()=>{const r=parseD(x.value);if(r===null){x.classList.add('bad');return}x.classList.remove('bad');$(x.dataset.d).value=r;calc();save();x.value=r?ds(D(r)):''});
 x.addEventListener('blur',()=>{if(!x.classList.contains('bad'))syncD()})});
