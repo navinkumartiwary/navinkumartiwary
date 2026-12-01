@@ -77,6 +77,7 @@ button:hover{filter:brightness(1.08)}
 .ref code{font:13px/1.4 Consolas,"Courier New",monospace;background:var(--hb);padding:1px 4px;border-radius:3px;overflow-wrap:anywhere}
 .ref p{color:var(--mut);margin:12px 0 0}
 [hidden]{display:none!important}
+.rnd{float:right;margin-left:10px;line-height:1.9}.rnd:empty{display:none}
 .sal small.cx{display:block;font-weight:400;color:var(--mut);font-size:10px;line-height:1.3;margin:4px 0 2px;text-align:center;white-space:normal;overflow-wrap:anywhere}
 .sal small.cx:empty{display:none}
 .sal .nw{white-space:nowrap}
@@ -240,8 +241,8 @@ button.b:disabled{opacity:.6;cursor:wait}
 <tr><td>III. Balance Salary</td><td class="c" id="t3d">-</td><td class="r" id="t3">-</td></tr>
 <tr><td>IV.&nbsp; Other Earnings</td><td class="in"><input id="oe_r" placeholder="Remarks" style="text-align:left"></td><td class="in"><input id="oe" type="number" step="0.01" inputmode="decimal" style="text-align:right"></td></tr>
 <tr><td>V.&nbsp;&nbsp; Deductions</td><td class="in"><input id="dd_r" placeholder="Remarks" style="text-align:left"></td><td class="in"><input id="dd" type="number" min="0" step="0.01" inputmode="decimal" style="text-align:right"></td></tr>
-<tr class="tot"><td>TOTAL</td><td></td><td class="r" id="gt">-</td></tr>
-<tr class="net"><td>NET PAYABLE AMOUNT</td><td class="c sub" id="rnd"></td><td class="r" id="net">-</td></tr>
+<tr class="tot"><td colspan="2">TOTAL</td><td class="r" id="gt">-</td></tr>
+<tr class="net"><td colspan="2">NET PAYABLE AMOUNT<span class="sub rnd" id="rnd"></span></td><td class="r" id="net">-</td></tr>
 </tbody></table>
 
 <div class="bar"><button type="button" class="b" id="pr">Print</button><button type="button" class="b" id="pdf">Save as PDF</button><button type="button" class="b g" id="rs">Clear form</button><button type="button" class="b g" id="cp">Copy statement</button></div>
