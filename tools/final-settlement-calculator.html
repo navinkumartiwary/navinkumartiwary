@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UAE Final Settlement Calculator · Navin Kumar Tiwary</title>
+<link rel="icon" href="../favicon.ico?v=2" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../images/favicon-32.png?v=2">
+<link rel="apple-touch-icon" href="../images/apple-touch-icon.png?v=2">
+<meta name="description" content="Free UAE final settlement calculator: leave salary, end-of-service gratuity, balance salary with overtime, other earnings and deductions, laid out as a printable A4 settlement sheet. Based on Federal Decree-Law No. 33 of 2021.">
+<link rel="canonical" href="https://navinkumartiwary.github.io/navinkumartiwary/tools/final-settlement-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Navin Kumar Tiwary">
+<meta property="og:title" content="UAE Final Settlement Calculator · Navin Kumar Tiwary">
+<meta property="og:description" content="Free UAE final settlement calculator: leave salary, end-of-service gratuity, balance salary with overtime, other earnings and deductions, laid out as a printable A4 settlement sheet. Based on Federal Decree-Law No. 33 of 2021.">
+<meta property="og:url" content="https://navinkumartiwary.github.io/navinkumartiwary/tools/final-settlement-calculator.html">
+<meta property="og:image" content="https://navinkumartiwary.github.io/navinkumartiwary/images/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../blog/blog.css">
+<style>
+:root{color-scheme:light;--bg:light-dark(#e9ecef,#0d1014);--pg:light-dark(#ffffff,#151a20);--ink:light-dark(#111111,#e6e9ee);--mut:light-dark(#555b63,#9aa3ae);--ln:light-dark(#1b1b1b,#7d8692);--hb:light-dark(#f2f2f2,#222831);--inp:light-dark(#fff8dc,#2b2717);--neg:light-dark(#c00000,#ff7b7b);--acc:light-dark(#1f4e79,#7fb0e0)}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);overflow-x:clip}
+.sheet,.ref,.pv{font:14px/1.45 Lato,Calibri,Carlito,"Segoe UI",Arial,sans-serif;color:var(--ink)}
+.sheet td,.sheet th,.pv td,.pv th{white-space:normal;border-bottom:1px solid var(--ln)}
+.sheet th,.pv th{color:var(--ink);letter-spacing:normal}
+.sheet tr:last-child td,.pv tr:last-child td{border-bottom:1px solid var(--ln)}
+.top{position:relative}
+.fswrap{padding:clamp(12px,3vw,32px) max(16px,3vw)}
+.sheet{max-width:920px;margin:0 auto;background:var(--pg);padding:clamp(14px,3vw,36px);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+table{width:100%;border-collapse:collapse;table-layout:fixed}
+td,th{border:1px solid var(--ln);padding:6px 8px;vertical-align:middle;font-weight:700}
+th{background:var(--hb);font-size:12px;text-transform:uppercase;text-align:center;line-height:1.25}
+.band th{font-size:13px;padding:8px}
+.blk{margin-bottom:14px}
+.title{border:2px solid var(--ln);text-align:center;font-size:clamp(20px,3vw,26px);font-weight:900;padding:8px;margin:0 0 14px;letter-spacing:.01em}
+.c{text-align:center}.r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.lbl{font-weight:700}
+.sheet .sub,.pv .sub{font-weight:400;color:var(--mut);font-size:12px}
+input,select{width:100%;font:700 16px Lato,Calibri,Arial,sans-serif;color:var(--ink);background:var(--inp);border:1px solid transparent;border-radius:3px;padding:6px 6px;min-height:40px;text-align:center}
+td.in{padding:3px}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--acc);outline-offset:0}
+input[type=number]{-moz-appearance:textfield}
+input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;margin-bottom:14px}
+.two table+table{border-left:0}
+.two td:first-child{width:52%}
+.two td{font-size:13.5px}
+tr.hl td{background:var(--hb)}
+tr.tot td{background:var(--hb)}
+tr.net td{background:var(--hb);font-size:15px}
+.neg{color:var(--neg)}
+.scroll{overflow-x:auto}
+.sal{min-width:720px}
+.sal td{font-size:13.5px}
+.sal td.amt small{display:block;font-weight:400;color:var(--mut);font-size:12px;white-space:normal}
+.set{border:1px solid var(--ln);padding:10px 12px;margin-top:14px;background:var(--hb)}
+.basis{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;font-weight:400;text-align:left}
+.basis label{display:flex;align-items:center;gap:8px;font-weight:700}
+.basis select{width:auto;min-width:13em;text-align:left}
+.basis p{margin:0;flex-basis:100%;color:var(--mut);font-size:13px}
+.x{min-height:36px;width:36px;padding:0;border:1px solid var(--ln);background:transparent;color:var(--mut);font-size:18px;line-height:1;border-radius:4px;cursor:pointer}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+button.b{font:700 14px Lato,Calibri,Arial,sans-serif;min-height:44px;padding:0 16px;border-radius:4px;border:1px solid var(--acc);background:var(--acc);color:var(--pg);cursor:pointer}
+button.g{background:transparent;color:var(--acc)}
+button:hover{filter:brightness(1.08)}
+.note{color:var(--mut);font-size:13px;margin:8px 0 0;font-weight:400}
+.warn{border:1px solid var(--neg);color:var(--neg);padding:8px 10px;margin-bottom:14px;font-weight:700}
+.ref{max-width:920px;margin:18px auto 0;background:var(--pg);padding:clamp(14px,3vw,32px);font-size:14px}
+.ref h2{font-size:18px;margin:0 0 10px}
+.ref h3{font-size:15px;margin:14px 0 6px}
+.ref ul{margin:0;padding-left:1.2em}
+.ref li{margin-bottom:5px}
+.ref code{font:13px/1.4 Consolas,"Courier New",monospace;background:var(--hb);padding:1px 4px;border-radius:3px;overflow-wrap:anywhere}
+.ref p{color:var(--mut);margin:12px 0 0}
+[hidden]{display:none!important}
+.msg{margin:10px 0 0;font-weight:700;color:var(--acc);min-height:1em}
+button.b:disabled{opacity:.6;cursor:wait}
+#pv{display:none}
+.pv{--pg:#ffffff;--ink:#111111;--mut:#555b63;--ln:#1b1b1b;--hb:#f2f2f2;--inp:transparent;--neg:#c00000;--acc:#1f4e79;color-scheme:light;background:#fff;color:#111;width:794px}
+.pv .sheet{max-width:none;margin:0;padding:28px;box-shadow:none;background:#fff}
+.pv .title{font-size:24px}
+.pv .two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:0!important}
+.pv .two table+table{border-left:0!important}
+.pv .scroll{overflow:visible}
+.pv .sal{min-width:0}
+.pv td,.pv th{font-size:12px}
+.pv td.in{padding:0}
+.pv .pvv{display:block;padding:6px 6px;font-weight:700;min-height:1.5em;overflow-wrap:anywhere}
+.pv .basis label{gap:6px}
+.pv .foot{display:flex;justify-content:space-between;margin-top:22px;font-size:12px;font-weight:700}
+.pv .foot span{border-top:1px solid #1b1b1b;padding-top:4px;width:22%;text-align:center}
+.pv .stamp{font-size:11px;color:#555b63;margin-top:10px;font-weight:400}
+@media print{@page{size:A4;margin:8mm}body{background:#fff}.fswrap,.top,.pagehead,body>footer{display:none!important}#pv{display:block}#pv.pv{width:auto}}
+@media(min-width:681px){.stack input{font-size:14px}}
+@media(max-width:680px){.te col:nth-child(1){width:31%!important}.te col:nth-child(2){width:31%!important}.te col:nth-child(3){width:38%!important}.te td{font-size:13px;padding:6px 5px}.te input{font-size:16px}}
+@media(max-width:680px){
+.two{grid-template-columns:minmax(0,1fr);gap:14px}
+.two table+table{border-left:1px solid var(--ln)}
+.stack thead tr.ch{display:none}
+.stack tr{display:grid;grid-template-columns:minmax(0,1fr)}
+.stack td{display:grid;grid-template-columns:8.5em minmax(0,1fr);align-items:center;gap:8px;border-top:0}
+.stack tr:first-child td:first-child{border-top:1px solid var(--ln)}
+.stack td::before{content:attr(data-l);font-size:12px;text-transform:uppercase}
+.stack td.in{padding:3px 3px 3px 8px}
+.stack td.r{text-align:center}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><span class="mint">Navin</span>&nbsp;Kumar Tiwary</a>
+    <nav aria-label="Site">
+      <a href="../index.html">Home</a>
+      <a href="../blog/index.html">Articles</a>
+      <a href="gratuity-calculator.html">Gratuity Calculator</a>
+      <a href="leave-calculator.html">Leave Calculator</a>
+      <a href="final-settlement-calculator.html" aria-current="page">Final Settlement</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<section class="pagehead">
+  <div class="wrap">
+    <p class="eyebrow">Free tool</p>
+    <h1>UAE Final Settlement Calculator</h1>
+    <p class="sub">Leave salary, gratuity and balance salary with overtime in one settlement sheet. Fill the yellow cells, then print it or save it as a PDF.</p>
+  </div>
+</section>
+
+<div class="fswrap">
+<form class="sheet" id="f" autocomplete="off">
+<div class="title">FINAL SETTLEMENT CALCULATOR</div>
+
+<table class="blk"><tr><td class="in"><select id="why" aria-label="Reason for leaving"><option>RESIGNATION</option><option>TERMINATION</option><option>ABSCONDING</option></select></td></tr></table>
+<div class="warn" id="abw" hidden>Absconding: under Decree-Law 33 of 2021 an employee dismissed without notice keeps the end-of-service gratuity. Some company settlement sheets pay nil, so check the contract and the law before using that option.
+<label style="display:flex;gap:8px;align-items:center;margin-top:6px;font-weight:700;color:var(--ink)">Gratuity on absconding <select id="abg" style="width:auto;text-align:left"><option value="nil">Nil (company rule)</option><option value="law">Pay as per law</option></select></label></div>
+
+<table class="blk band stack">
+<thead><tr><th colspan="5">EMPLOYEE DETAILS</th></tr>
+<tr class="ch"><th>ID. NO.</th><th>NAME</th><th>DESIGNATION</th><th>JOINING DATE</th><th>END DATE</th></tr></thead>
+<tbody><tr><td class="in" data-l="ID. No."><input id="eid"></td><td class="in" data-l="Name"><input id="nm"></td><td class="in" data-l="Designation"><input id="des"></td><td class="in" data-l="Joining date"><input id="doj" type="date"></td><td class="in" data-l="End date"><input id="lwd" type="date"></td></tr></tbody>
+</table>
+
+<table class="blk band stack">
+<thead><tr><th colspan="6">SALARY DETAILS</th></tr>
+<tr class="ch"><th>BASIC</th><th>HOUSING ALLOW.</th><th>TRANSPORT ALLOW.</th><th>MOBILE ALLOW.</th><th>OTHER ALLOW.</th><th>TOTAL</th></tr></thead>
+<tbody><tr><td class="in" data-l="Basic"><input id="bas" type="number" step="0.01" inputmode="decimal"></td><td class="in" data-l="Housing allow."><input id="hra" type="number" step="0.01" inputmode="decimal"></td><td class="in" data-l="Transport allow."><input id="tra" type="number" step="0.01" inputmode="decimal"></td><td class="in" data-l="Mobile allow."><input id="mob" type="number" step="0.01" inputmode="decimal"></td><td class="in" data-l="Other allow."><input id="oth" type="number" step="0.01" inputmode="decimal"></td><td class="c" data-l="Total" id="tot">0.00</td></tr></tbody>
+</table>
+
+<div class="two">
+<table>
+<thead><tr><th colspan="2">I.&nbsp; LEAVE CALCULATION</th></tr></thead>
+<tbody>
+<tr><td>Start Date</td><td class="in"><input id="lfrom" type="date" title="Defaults to joining date"></td></tr>
+<tr><td>End Date</td><td class="c" id="lend">-</td></tr>
+<tr><td>Prev. Paid Leaves Taken:</td><td class="in"><input id="ltak" type="number" step="0.5" inputmode="decimal"></td></tr>
+<tr><td>Unpaid Days (if any):</td><td class="in"><input id="unp" type="number" step="0.5" inputmode="decimal"></td></tr>
+<tr><td>Total Work Days:</td><td class="c" id="lwork">-</td></tr>
+<tr><td>Entitled (1 yr &amp; above):</td><td class="c" id="le1">-</td></tr>
+<tr><td>Entitled (under 1 yr):</td><td class="c" id="le2">-</td></tr>
+<tr><td>Total Leave Days:</td><td class="c" id="ltd">-</td></tr>
+<tr class="hl"><td>LEAVE SALARY:</td><td class="c" id="lsal">-</td></tr>
+</tbody></table>
+<table>
+<thead><tr><th colspan="2">II.&nbsp; GRATUITY CALCULATION</th></tr></thead>
+<tbody>
+<tr><td>Start Date</td><td class="c" id="gst">-</td></tr>
+<tr><td>End Date</td><td class="c" id="gen">-</td></tr>
+<tr><td>Unpaid Days (if any):</td><td class="in"><input id="gunp" type="number" step="0.5" inputmode="decimal" placeholder="Same as leave"></td></tr>
+<tr><td>Total Work Days:</td><td class="c" id="gwork">-</td></tr>
+<tr><td>Reason for Leaving:</td><td class="c" id="gwhy">-</td></tr>
+<tr><td>Days (under 5 yrs):</td><td class="c" id="gd1">-</td></tr>
+<tr><td>Days (5 yrs &amp; above):</td><td class="c" id="gd2">-</td></tr>
+<tr><td>Gratuity Days Entitled:</td><td class="c" id="gdays">-</td></tr>
+<tr class="hl"><td>GRATUITY AMOUNT:</td><td class="c" id="gamt">-</td></tr>
+</tbody></table>
+</div>
+
+<table><thead><tr><th>III.&nbsp; SALARY CALCULATION</th></tr></thead></table>
+<div class="scroll blk"><table class="sal" style="margin-top:-1px">
+<colgroup><col style="width:17%"><col style="width:10%"><col style="width:10%"><col style="width:10%"><col style="width:10%"><col style="width:21%"><col style="width:16%"><col style="width:6%"></colgroup>
+<thead><tr><th>MONTH / PERIOD</th><th>DAYS PAYABLE</th><th>NORMAL O/T HRS</th><th>EXTRA O/T HRS</th><th>HOLIDAY O/T HRS</th><th>AMOUNT</th><th>REMARKS</th><th><span class="sub">Del</span></th></tr></thead>
+<tbody id="rows"></tbody>
+<tfoot><tr class="tot"><td class="c">TOTAL</td><td class="c" id="td">-</td><td class="c" id="tn">-</td><td class="c" id="te">-</td><td class="c" id="th">-</td><td class="r" id="ta">-</td><td colspan="2" class="in"><button type="button" class="b g" id="addr" style="width:100%;min-height:36px">+ Add month</button></td></tr></tfoot>
+</table></div>
+
+<table class="blk te">
+<colgroup><col style="width:34%"><col style="width:38%"><col style="width:28%"></colgroup>
+<thead><tr><th colspan="3">TOTAL ENTITLEMENT</th></tr></thead>
+<tbody>
+<tr><td>I.&nbsp;&nbsp; Leave Salary</td><td class="c" id="t1d">-</td><td class="r" id="t1">-</td></tr>
+<tr><td>II.&nbsp; Gratuity</td><td class="c" id="t2d">-</td><td class="r" id="t2">-</td></tr>
+<tr><td>III. Balance Salary</td><td class="c" id="t3d">-</td><td class="r" id="t3">-</td></tr>
+<tr><td>IV.&nbsp; Other Earnings</td><td class="in"><input id="oe_r" placeholder="Remarks" style="text-align:left"></td><td class="in"><input id="oe" type="number" step="0.01" inputmode="decimal" style="text-align:right"></td></tr>
+<tr><td>V.&nbsp;&nbsp; Deductions</td><td class="in"><input id="dd_r" placeholder="Remarks" style="text-align:left"></td><td class="in"><input id="dd" type="number" min="0" step="0.01" inputmode="decimal" style="text-align:right"></td></tr>
+<tr class="tot"><td>TOTAL</td><td></td><td class="r" id="gt">-</td></tr>
+<tr class="net"><td>NET PAYABLE AMOUNT</td><td class="c sub" id="rnd"></td><td class="r" id="net">-</td></tr>
+</tbody></table>
+
+<div class="bar"><button type="button" class="b" id="pr">Print</button><button type="button" class="b" id="pdf">Save as PDF</button><button type="button" class="b g" id="rs">Clear form</button><button type="button" class="b g" id="cp">Copy statement</button></div>
+<div class="basis set" id="set">
+<label>Salary day rate <select id="sb"><option value="m">Month days (28–31)</option><option value="30">Standard 30 days</option></select></label>
+<label>Overtime day rate <select id="ob"><option value="m">Month days (28–31)</option><option value="30">Standard 30 days</option></select></label>
+<p id="bnote"></p>
+</div>
+<p class="msg" id="msg" aria-live="polite"></p>
+<p class="note">Yellow cells are inputs. Print and Save as PDF give a clean A4 copy of the sheet without the buttons. Entries stay in this browser until you press Clear form. Copy pastes into Excel or an email as two columns.</p>
+</form>
+
+<section class="ref">
+<h2>Leave / indemnity calculation</h2>
+<h3>Leave</h3>
+<ul>
+<li>Total work days = (End date − Leave start date + 1) − Unpaid days</li>
+<li>1 year &amp; above: <code>Work days × 30 ÷ 365 − Previous paid leaves taken</code></li>
+<li>6 months to under 1 year: <code>Work days × 24 ÷ 365 − Previous paid leaves taken</code> (2 days a month); under 6 months: nil</li>
+<li>Leave salary = Basic ÷ 30 × Total leave days</li>
+</ul>
+<h3>Gratuity</h3>
+<ul>
+<li>Total work days = (End date − Joining date + 1) − Unpaid days; nil below 365 days</li>
+<li>Under 5 years: <code>21 ÷ 365 × Work days</code></li>
+<li>5 years &amp; above: <code>105 + (Work days − 1,825) × 30 ÷ 365</code></li>
+<li>Gratuity = Basic ÷ 30 × Gratuity days, capped at two years' basic (24 × basic)</li>
+</ul>
+<h3>Salary and overtime</h3>
+<ul>
+<li>Salary = Total salary ÷ D × Days payable</li>
+<li>O/T hourly rate = Basic ÷ (D × 8); normal and extra O/T × 1.25, holiday O/T × 1.5</li>
+<li>D = days in that month (28–31) or a standard 30, chosen separately for salary and overtime above</li>
+<li>Net payable is rounded up to the next 0.25 AED</li>
+</ul>
+<p>Based on Federal Decree-Law No. 33 of 2021: Art. 51 (gratuity), Art. 29 and Cabinet Resolution No. 1 of 2022 Art. 19 (leave encashment on basic), Art. 19 (overtime). Guidance only, not legal advice. Contracts, company policy and free zones can differ, and disputes go to MOHRE.</p>
+</section>
+</div>
+
+<footer>
+  <div class="wrap"><span>© 2026 Navin Kumar Tiwary</span><a href="../index.html">← Back to home</a></div>
+</footer>
+
+<script>
+{
+const DEF={why:'RESIGNATION',abg:'nil',eid:'',nm:'',des:'',doj:'',lwd:'',bas:'',hra:'',tra:'',mob:'',oth:'',lfrom:'',ltak:'',unp:'',gunp:'',sb:'m',ob:'m',oe:'',oe_r:'',dd:'',dd_r:''};
+const BLANK=()=>({m:'',d:'',n:'',e:'',h:'',r:''});const DROWS=[BLANK()];
+const KEY='final-settlement-v3',DAY=864e5;
+const $=id=>document.getElementById(id);
+const num=x=>{const v=parseFloat(x);return isFinite(v)?v:0};
+const r2=v=>Math.round((v+Number.EPSILON)*100)/100;
+const f=v=>r2(v).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const aed=v=>v?(v<0?'('+f(-v)+') AED':f(v)+' AED'):'-';
+const dys=(v,p=2)=>v?v.toFixed(p)+' Days':'-';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const D=s=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(s||''))return NaN;const[y,m,d]=s.split('-').map(Number);return Date.UTC(y,m-1,d)};
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const ds=t=>{if(isNaN(t))return '-';const d=new Date(t);return d.getUTCDate()+'-'+MON[d.getUTCMonth()]+'-'+String(d.getUTCFullYear()).slice(2)};
+const ml=s=>{if(!/^\d{4}-\d{2}$/.test(s||''))return '';const[y,m]=s.split('-').map(Number);return MON[m-1]+'-'+y};
+const mdays=s=>{if(!/^\d{4}-\d{2}$/.test(s||''))return 30;const[y,m]=s.split('-').map(Number);return new Date(Date.UTC(y,m,0)).getUTCDate()};
+const ids=Object.keys(DEF);
+let rows=[],last={},prevDoj='';
+
+function load(){let s=null;try{s=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
+ids.forEach(k=>{$(k).value=s&&s.v&&k in s.v?s.v[k]:DEF[k]});rows=s&&Array.isArray(s.rows)?s.rows:DROWS.map(r=>({...r}))}
+function save(){try{const v={};ids.forEach(k=>v[k]=$(k).value);localStorage.setItem(KEY,JSON.stringify({v,rows}))}catch(e){}}
+
+function drawRows(){
+$('rows').innerHTML=rows.map((r,i)=>`<tr data-i="${i}">
+<td class="in"><input type="month" data-k="m" value="${esc(r.m)}" aria-label="Month"></td>
+<td class="in"><input type="number" step="0.5" inputmode="decimal" data-k="d" value="${esc(r.d)}" aria-label="Days payable"></td>
+<td class="in"><input type="number" step="0.25" inputmode="decimal" data-k="n" value="${esc(r.n)}" aria-label="Normal OT hours"></td>
+<td class="in"><input type="number" step="0.25" inputmode="decimal" data-k="e" value="${esc(r.e)}" aria-label="Extra OT hours"></td>
+<td class="in"><input type="number" step="0.25" inputmode="decimal" data-k="h" value="${esc(r.h)}" aria-label="Holiday OT hours"></td>
+<td class="r amt" id="ra${i}">-</td>
+<td class="in"><input data-k="r" value="${esc(r.r)}" aria-label="Remarks" style="text-align:left"></td>
+<td class="c" style="padding:2px"><button type="button" class="x" data-del="${i}" aria-label="Remove row">×</button></td></tr>`).join('');
+}
+
+function calc(){
+const g=id=>$(id).value;
+const bas=num(g('bas')),tot=bas+num(g('hra'))+num(g('tra'))+num(g('mob'))+num(g('oth'));
+$('tot').textContent=tot?f(tot):'-';
+const why=g('why');$('gwhy').textContent=why;$('abw').hidden=why!=='ABSCONDING';
+const doj=D(g('doj')),lwd=D(g('lwd'));
+let lfrom=D(g('lfrom'));if(isNaN(lfrom))lfrom=doj;
+if(g('doj')&&(g('lfrom')===''||g('lfrom')===prevDoj)){$('lfrom').value=g('doj');lfrom=doj}prevDoj=g('doj');
+$('lend').textContent=ds(lwd);$('gst').textContent=ds(doj);$('gen').textContent=ds(lwd);
+const ok=!isNaN(doj)&&!isNaN(lwd)&&lwd>=doj;
+
+// I. leave
+const unp=num(g('unp')),tak=num(g('ltak'));
+let lw=0,e1=0,e2=0,ltd=0,ls=0;
+if(ok&&!isNaN(lfrom)&&lwd>=lfrom){lw=Math.round((lwd-lfrom)/DAY)+1-unp;
+e1=lw<365?0:r2(lw*30/365-tak);e2=lw<180?0:(lw<365?r2(lw*24/365-tak):0);ltd=r2(e1+e2);ls=r2(bas/30*ltd)}
+$('lwork').textContent=dys(lw,1);$('le1').textContent=dys(e1);$('le2').textContent=dys(e2);$('ltd').textContent=dys(ltd);
+$('lsal').textContent=aed(ls);$('lsal').classList.toggle('neg',ls<0);
+
+// II. gratuity
+const gu=g('gunp')===''?unp:num(g('gunp'));$('gunp').placeholder=g('unp')===''?'Same as leave':'Same as leave ('+unp+')';
+let gw=0,d1=0,d2=0,gd=0,ga=0,capped=false;
+if(ok){gw=Math.round((lwd-doj)/DAY)+1-gu;d1=gw<1825?r2(21/365*gw):0;d2=gw>=1825?(21/365)*1825+(gw-1825)*(30/365):0;
+gd=((why==='ABSCONDING'&&g('abg')==='nil')||gw<365)?0:Math.max(d1,d2);ga=r2(bas/30*gd);if(ga>bas*24){ga=r2(bas*24);capped=true}}
+$('gwork').textContent=dys(gw,1);$('gd1').textContent=d1?d1.toFixed(2):'-';$('gd2').textContent=dys(d2);$('gdays').textContent=dys(gd);
+$('gamt').textContent=aed(ga)+(capped?' (capped)':'');
+
+// III. salary
+const sb=g('sb'),ob=g('ob');
+$('bnote').textContent=`Salary = Total salary ÷ ${sb==='30'?'30':'days in month'} × days payable.  O/T hourly rate = Basic ÷ (${ob==='30'?'30':'days in month'} × 8); normal and extra O/T × 1.25, holiday O/T × 1.5.`;
+let T={d:0,n:0,e:0,h:0,a:0};const months=[];
+rows.forEach((r,i)=>{const md=mdays(r.m),Ds=sb==='30'?30:md,Do=ob==='30'?30:md;const d=num(r.d),n=num(r.n),e=num(r.e),h=num(r.h);
+const sal=tot/Ds*d,hr=bas/(Do*8),ot=hr*1.25*(n+e)+hr*1.5*h,a=r2(sal+ot);
+T.d+=d;T.n+=n;T.e+=e;T.h+=h;T.a+=a;if(a>0&&r.m)months.push(ml(r.m));
+const c=$('ra'+i);if(c)c.innerHTML=a?`${f(a)} AED<small>salary ${f(sal)} ÷${Ds}${(n+e+h)?` + O/T ${f(ot)} @ ${f(hr)}/hr ÷${Do}`:''}</small>`:'-'});
+$('td').textContent=T.d?T.d.toFixed(2):'-';$('tn').textContent=T.n?T.n.toFixed(2):'-';$('te').textContent=T.e?T.e.toFixed(2):'-';$('th').textContent=T.h?T.h.toFixed(2):'-';$('ta').textContent=aed(r2(T.a));
+
+// totals
+const oe=num(g('oe')),dd=Math.abs(num(g('dd')));const bs=r2(T.a);
+$('t1d').textContent=ltd?`(${ltd.toFixed(4)}) DAY(S) ONLY`:'-';$('t1').textContent=aed(ls);
+$('t2d').textContent=gd?`(${gd.toFixed(4)}) DAY(S) ONLY`:'-';$('t2').textContent=aed(ga);
+$('t3d').textContent=months.join(' , ')||'-';$('t3').textContent=aed(bs);
+const gt=r2(ls+ga+bs+oe-dd),net=Math.ceil(r2(gt*4)-1e-9)/4;
+$('gt').textContent=aed(gt);$('net').textContent=aed(net);$('rnd').textContent=net!==gt?`rounded up from ${f(gt)}`:'';
+last={g,tot,bas,why,doj,lwd,ltd,ls,gd,ga,months,bs,oe,dd,gt,net,T};
+}
+
+function text(){const L=last,g=L.g;if(!g)return '';const out=['FINAL SETTLEMENT CALCULATOR',`Reason\t${L.why}`,`ID. No.\t${g('eid')}`,`Name\t${g('nm')}`,`Designation\t${g('des')}`,`Joining date\t${ds(L.doj)}`,`End date\t${ds(L.lwd)}`,`Basic\t${f(L.bas)}`,`Total salary\t${f(L.tot)}`,'',
+`I. Leave Salary (${L.ltd.toFixed(4)} days)\t${f(L.ls)}`,`II. Gratuity (${L.gd.toFixed(4)} days)\t${f(L.ga)}`,`III. Balance Salary (${L.months.join(', ')})\t${f(L.bs)}`,`IV. Other Earnings${g('oe_r')?' - '+g('oe_r'):''}\t${f(L.oe)}`,`V. Deductions${g('dd_r')?' - '+g('dd_r'):''}\t${f(-L.dd)}`,`TOTAL\t${f(L.gt)}`,`NET PAYABLE AMOUNT\t${f(L.net)}`];return out.join('\n')}
+
+$('rows').addEventListener('input',e=>{const t=e.target,tr=t.closest('tr');if(!tr||!t.dataset.k)return;rows[+tr.dataset.i][t.dataset.k]=t.value;calc();save()});
+$('rows').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;rows.splice(+b.dataset.del,1);if(!rows.length)rows.push(BLANK());drawRows();calc();save()});
+$('addr').addEventListener('click',()=>{rows.push(BLANK());drawRows();calc();save()});
+$('f').addEventListener('input',e=>{if(e.target.closest('#rows'))return;calc();save()});
+$('f').addEventListener('change',e=>{if(e.target.closest('#rows'))return;calc();save()});
+$('f').addEventListener('submit',e=>e.preventDefault());
+$('cp').addEventListener('click',()=>{const b=$('cp');navigator.clipboard.writeText(text()).then(()=>{b.textContent='Copied'},()=>{b.textContent='Copy blocked: select the table and copy'}).finally(()=>setTimeout(()=>b.textContent='Copy statement',2200))});
+$('rs').addEventListener('click',()=>{prevDoj='';try{localStorage.removeItem(KEY)}catch(e){}ids.forEach(k=>$(k).value=DEF[k]);rows=DROWS.map(r=>({...r}));drawRows();calc()});
+const MONEY=new Set(['bas','hra','tra','mob','oth','oe','dd']);
+const shown=el=>{const v=el.value;if(el.tagName==='SELECT')return el.options[el.selectedIndex]?.text||'';
+if(el.type==='date')return v?ds(D(v)):'';if(el.type==='month')return ml(v);
+if(el.type==='number'){if(v==='')return el.id==='gunp'?($('unp').value||'-'):'-';return MONEY.has(el.id)?f(num(v)):v}return v};
+function snap(){
+const src=$('f'),c=src.cloneNode(true);c.removeAttribute('id');
+const si=[...src.querySelectorAll('input,select')],ci=[...c.querySelectorAll('input,select')];
+si.forEach((el,i)=>{const sp=document.createElement('span');sp.className='pvv';sp.textContent=shown(el);sp.style.textAlign=getComputedStyle(el).textAlign;ci[i].replaceWith(sp)});
+c.querySelectorAll('.bar,.note,.msg,.warn,.set').forEach(e=>e.remove());
+c.querySelectorAll('.stack,.te').forEach(e=>e.classList.remove('stack','te'));
+const sal=c.querySelector('.sal');sal.querySelector('colgroup col:last-child').remove();
+sal.querySelectorAll('thead tr th:last-child,tbody tr td:last-child').forEach(e=>e.remove());
+const ft=sal.querySelector('tfoot td[colspan]');ft.colSpan=1;ft.textContent='';
+[...sal.tBodies[0].rows].forEach((tr,i)=>{const r=rows[i];if(r&&!r.m&&!num(r.d)&&!num(r.n)&&!num(r.e)&&!num(r.h)&&sal.tBodies[0].rows.length>1)tr.remove()});
+const foot=document.createElement('div');foot.className='foot';foot.innerHTML='<span>Prepared by</span><span>Checked by</span><span>Approved by</span><span>Employee signature</span>';c.appendChild(foot);
+const st=document.createElement('div');st.className='stamp';const now=new Date();st.textContent='Printed on '+now.getDate()+'-'+MON[now.getMonth()]+'-'+now.getFullYear();c.appendChild(st);
+const w=document.createElement('div');w.className='pv';w.appendChild(c);return w}
+const say=t=>{$('msg').textContent=t};
+const fname=()=>{const g=id=>$(id).value.trim();const b=['Final Settlement',g('nm'),g('eid')].filter(Boolean).join(' - ').replace(/[\\/:*?"<>|]+/g,' ');return b+'.pdf'};
+async function makePdf(){
+if(!window.jspdf||!window.html2canvas)throw new Error('lib');
+const w=snap();w.style.cssText='position:fixed;left:-10000px;top:0';document.body.appendChild(w);
+try{if(document.fonts&&document.fonts.ready)await document.fonts.ready;
+const cv=await window.html2canvas(w,{scale:2,backgroundColor:'#ffffff',useCORS:true,logging:false});
+const doc=new window.jspdf.jsPDF({unit:'pt',format:'a4'});const PW=595.28,PH=841.89,M=22;
+let iw=PW-2*M,ih=cv.height*iw/cv.width;if(ih>PH-2*M){ih=PH-2*M;iw=cv.width*ih/cv.height}
+doc.addImage(cv.toDataURL('image/jpeg',0.95),'JPEG',(PW-iw)/2,M,iw,ih);return doc.output('blob')}finally{w.remove()}}
+async function savePdf(lead){const b=$('pdf');b.disabled=true;say((lead||'')+'Preparing PDF…');
+try{const blob=await makePdf();const u=URL.createObjectURL(blob);const a=document.createElement('a');a.href=u;a.download=fname();document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);say('PDF saved.')}
+catch(e){const c=e&&e.code;say(e&&e.message==='lib'?'The PDF tools did not load. Check the connection and reload the page.':'Could not save the PDF.')}
+finally{b.disabled=false}}
+addEventListener('beforeprint',()=>{$('pv')?.remove();const w=snap();w.id='pv';document.body.appendChild(w)});
+addEventListener('afterprint',()=>{$('pv')?.remove()});
+$('pdf').addEventListener('click',()=>savePdf());
+$('pr').addEventListener('click',()=>{let fired=false;const on=()=>{fired=true};addEventListener('beforeprint',on,{once:true});
+try{window.print()}catch(e){}
+setTimeout(()=>{removeEventListener('beforeprint',on);if(!fired)savePdf('Printing is blocked in this browser, so saving a PDF instead. ')},700)});
+load();drawRows();calc();
+}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</body>
+</html>

@@ -134,7 +134,7 @@ p{margin:0}
 .top nav > ul > li > a{position:relative; padding-block:6px}
 .top nav > ul > li > a.active{color:var(--navy)}
 .top nav > ul > li > a.active::after{content:""; position:absolute; left:0; right:0; bottom:-2px; height:2px; background:var(--gold); border-radius:2px}
-.htools{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:20px}
+.htools{display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%,300px),1fr)); gap:20px}
 .htool{display:grid; grid-template-columns:auto minmax(0,1fr); gap:20px; align-items:start; padding:28px; border:1px solid var(--line); border-radius:14px; background:#fff; text-decoration:none; transition:border-color .2s, box-shadow .2s}
 .htool:hover{border-color:var(--navy); box-shadow:var(--shadow)}
 .htool h3{font-size:1.1875rem; font-weight:700; margin-bottom:6px}
@@ -399,6 +399,7 @@ footer .flock:hover{color:rgba(255,255,255,.7)}
           <ul class="sub">
             <li><a href="tools/gratuity-calculator.html">Gratuity Calculator</a></li>
             <li><a href="tools/leave-calculator.html">Leave Calculator</a></li>
+            <li><a href="tools/final-settlement-calculator.html">Final Settlement Calculator</a></li>
           </ul>
         </li>
       </ul>
@@ -679,6 +680,10 @@ footer .flock:hover{color:rgba(255,255,255,.7)}
         <a class="htool" href="tools/leave-calculator.html">
           <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 14h2M14 14h2M8 18h2"/></svg></div>
           <div><h3>Leave Calculator</h3><p>Annual leave earned, the remaining balance and its value, plus how sick leave splits into full-pay, half-pay and unpaid days.</p><span>Open calculator →</span></div>
+        </a>
+        <a class="htool" href="tools/final-settlement-calculator.html">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></svg></div>
+          <div><h3>Final Settlement Calculator</h3><p>Leave salary, gratuity and balance salary with overtime, plus other earnings and deductions, on a printable A4 settlement sheet.</p><span>Open calculator →</span></div>
         </a>
       </div>
     </div>
