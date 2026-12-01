@@ -268,8 +268,9 @@ button.b:disabled{opacity:.6;cursor:wait}
 <h3>Gratuity</h3>
 <ul>
 <li>Total work days = (End date − Joining date + 1) − Unpaid days; nil below 365 days</li>
-<li>Under 5 years: <code>21 ÷ 365 × Work days</code></li>
-<li>5 years &amp; above: <code>105 + (Work days − 1,825) × 30 ÷ 365</code></li>
+<li>Days (under 5 yrs): <code>21 ÷ 365 × Work days</code>, up to 1,825 work days (max 105 days)</li>
+<li>Days (5 yrs &amp; above): <code>(Work days − 1,825) × 30 ÷ 365</code></li>
+<li>Gratuity days entitled = Days (under 5 yrs) + Days (5 yrs &amp; above); nil for absconding</li>
 <li>Gratuity = Basic ÷ 30 × Gratuity days, capped at two years' basic (24 × basic)</li>
 </ul>
 <h3>Salary and overtime</h3>
@@ -362,9 +363,9 @@ $('lsal').textContent=aed(ls);$('lsal').classList.toggle('neg',ls<0);
 // II. gratuity
 const gu=unp;$('gunp').value='';$('gunpv').textContent=g('unp').trim()===''?'-':dz(g('unp'));
 let gw=0,d1=0,d2=0,gd=0,ga=0,capped=false;
-if(ok){gw=Math.round((lwd-doj)/DAY)+1-gu;d1=gw<1825?r2(21/365*gw):0;d2=gw>=1825?(21/365)*1825+(gw-1825)*(30/365):0;
-gd=(why==='ABSCONDING'||gw<365)?0:Math.max(d1,d2);ga=r2(bas/30*gd);if(ga>bas*24){ga=r2(bas*24);capped=true}}
-$('gwork').textContent=dys(gw,1);$('gd1').textContent=d1?d1.toFixed(2):'-';$('gd2').textContent=dys(d2);$('gdays').textContent=dys(gd);
+if(ok){gw=Math.round((lwd-doj)/DAY)+1-gu;d1=21/365*Math.min(gw,1825);d2=gw>1825?(gw-1825)*(30/365):0;
+gd=(why==='ABSCONDING'||gw<365)?0:(gw<1825?r2(d1):d1+d2);if(!gd){d1=0;d2=0}ga=r2(bas/30*gd);if(ga>bas*24){ga=r2(bas*24);capped=true}}
+$('gwork').textContent=dys(gw,1);$('gd1').textContent=dys(d1);$('gd2').textContent=dys(d2);$('gdays').textContent=dys(gd);
 $('gamt').textContent=aed(ga)+(capped?' (capped)':'');
 
 // III. salary
