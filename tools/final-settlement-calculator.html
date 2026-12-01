@@ -77,6 +77,15 @@ button:hover{filter:brightness(1.08)}
 .ref code{font:13px/1.4 Consolas,"Courier New",monospace;background:var(--hb);padding:1px 4px;border-radius:3px;overflow-wrap:anywhere}
 .ref p{color:var(--mut);margin:12px 0 0}
 [hidden]{display:none!important}
+.gate{padding:clamp(28px,6vw,64px) 16px}
+.gbox{max-width:380px;margin:0 auto;background:#fff;border:1px solid #e2e6ec;border-radius:14px;padding:28px 24px;text-align:center;color:#14295A;box-shadow:0 18px 40px -26px rgba(18,34,63,.25)}
+.gbox h2{margin:8px 0 6px;font-size:1.25rem;color:#12223F}
+.gbox p{margin:0 0 16px;color:#3B475C;font-size:.95rem}
+.gbox input{width:100%;font:700 20px Manrope,Arial,sans-serif;letter-spacing:.25em;text-align:center;padding:12px;border:1.5px solid #e2e6ec;border-radius:10px;background:#fff;color:#12223F;margin-bottom:12px}
+.gbox input:focus{outline:none;border-color:#14295A;box-shadow:0 0 0 3px rgba(20,41,90,.12)}
+.gbox .b{width:100%;font:700 15px Manrope,Arial,sans-serif;min-height:46px;border-radius:8px;border:0;background:#14295A;color:#fff;cursor:pointer}
+.gbox .gerr{color:#B23B2A;font-weight:600;font-size:.875rem;min-height:1.2em;margin:10px 0 0}
+@media print{.gate{display:none!important}}
 .msg{margin:10px 0 0;font-weight:700;color:var(--acc);min-height:1em}
 button.b:disabled{opacity:.6;cursor:wait}
 #pv{display:none}
@@ -134,7 +143,18 @@ button.b:disabled{opacity:.6;cursor:wait}
   </div>
 </section>
 
-<div class="fswrap">
+<section class="gate" id="gate">
+  <form class="gbox" id="gform" autocomplete="off">
+    <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+    <h2>Password required</h2>
+    <p>Enter the 10-digit password to open the calculator.</p>
+    <input id="gpw" type="password" inputmode="numeric" aria-label="10-digit password" placeholder="10 digits">
+    <button type="submit" class="b">Open calculator</button>
+    <p class="gerr" id="gerr" aria-live="polite"></p>
+  </form>
+</section>
+
+<div class="fswrap" id="fsapp" hidden>
 <form class="sheet" id="f" autocomplete="off">
 <div class="title">FINAL SETTLEMENT CALCULATOR</div>
 
@@ -245,6 +265,20 @@ button.b:disabled{opacity:.6;cursor:wait}
   <div class="wrap"><span>© 2026 Navin Kumar Tiwary</span><a href="../index.html">← Back to home</a></div>
 </footer>
 
+<script>
+(function(){
+  var K='fs-access-v1',gate=document.getElementById('gate'),app=document.getElementById('fsapp');
+  function open(){gate.hidden=true;app.hidden=false}
+  var ok=false;try{ok=localStorage.getItem(K)==='1'}catch(e){}
+  if(ok)open();
+  var pw=document.getElementById('gpw'),er=document.getElementById('gerr');
+  pw.addEventListener('input',function(){pw.value=pw.value.replace(/\D/g,'').slice(0,10);er.textContent=''});
+  document.getElementById('gform').addEventListener('submit',function(e){e.preventDefault();
+    if(/^\d{10}$/.test(pw.value)){try{localStorage.setItem(K,'1')}catch(x){}open()}
+    else{er.textContent='The password must be exactly 10 digits.';pw.focus()}});
+  if(!ok)pw.focus();
+})();
+</script>
 <script>
 {
 const DEF={why:'RESIGNATION',abg:'nil',eid:'',nm:'',des:'',doj:'',lwd:'',bas:'',hra:'',tra:'',mob:'',oth:'',lfrom:'',ltak:'',unp:'',gunp:'',sb:'m',ob:'m',oe:'',oe_r:'',dd:'',dd_r:''};
