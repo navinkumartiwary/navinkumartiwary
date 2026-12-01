@@ -193,8 +193,8 @@ button.b:disabled{opacity:.6;cursor:wait}
 <tbody>
 <tr><td>Start Date</td><td class="c"><span id="lstart">-</span><input type="hidden" id="lfrom"></td></tr>
 <tr><td>End Date</td><td class="c" id="lend">-</td></tr>
-<tr><td>Prev. (Paid Leaves Taken + Lapse Leave):</td><td class="in"><input id="ltak" type="number" step="0.5" inputmode="decimal"></td></tr>
-<tr><td>Unpaid Days (if any):</td><td class="in"><input id="unp" type="number" step="0.5" inputmode="decimal"></td></tr>
+<tr><td>Prev. (Paid Leaves Taken + Lapse Leave):</td><td class="in"><input id="ltak" class="dys" inputmode="decimal" autocomplete="off"></td></tr>
+<tr><td>Unpaid Days (if any):</td><td class="in"><input id="unp" class="dys" inputmode="decimal" autocomplete="off"></td></tr>
 <tr><td>Total Work Days:</td><td class="c" id="lwork">-</td></tr>
 <tr><td>Entitled (1 yr &amp; above):</td><td class="c" id="le1">-</td></tr>
 <tr><td>Entitled (under 1 yr):</td><td class="c" id="le2">-</td></tr>
@@ -351,7 +351,7 @@ $('lwork').textContent=dys(lw,1);$('le1').textContent=dys(e1);$('le2').textConte
 $('lsal').textContent=aed(ls);$('lsal').classList.toggle('neg',ls<0);
 
 // II. gratuity
-const gu=unp;$('gunp').value='';$('gunpv').textContent=g('unp').trim()===''?'-':g('unp').trim();
+const gu=unp;$('gunp').value='';$('gunpv').textContent=g('unp').trim()===''?'-':dz(g('unp'));
 let gw=0,d1=0,d2=0,gd=0,ga=0,capped=false;
 if(ok){gw=Math.round((lwd-doj)/DAY)+1-gu;d1=gw<1825?r2(21/365*gw):0;d2=gw>=1825?(21/365)*1825+(gw-1825)*(30/365):0;
 gd=((why==='ABSCONDING'&&g('abg')==='nil')||gw<365)?0:Math.max(d1,d2);ga=r2(bas/30*gd);if(ga>bas*24){ga=r2(bas*24);capped=true}}
@@ -444,7 +444,12 @@ if(mo==null||mo<0||mo>11)return null;if(y<100)y+=y>50?1900:2000;return y+'-'+Str
 $('rows').addEventListener('change',e=>{const x=e.target;if(!x.classList.contains('mtx'))return;const tr=x.closest('tr'),i=+tr.dataset.i,r=parseM(x.value);
 if(r===null){x.value=rows[i].m?ml(rows[i].m):'';return}rows[i].m=r;tr.querySelector('.mnat').value=r;calc();save();x.value=r?ml(r):''});
 $('rows').addEventListener('click',e=>{const b=e.target.closest('.mcal');if(!b)return;const n=b.parentNode.querySelector('.mnat');try{n.showPicker()}catch(x){n.focus()}});
-function syncD(){fitT();document.querySelectorAll('#rows tr').forEach(tr=>{const x=tr.querySelector('.mtx');if(!x||document.activeElement===x)return;const r=rows[+tr.dataset.i];x.value=r&&r.m?ml(r.m):''});document.querySelectorAll('.dtx').forEach(x=>{if(document.activeElement===x)return;const v=$(x.dataset.d).value;x.value=v?ds(D(v)):'';x.classList.remove('bad')})}
+function dz(v){const n=parseFloat(String(v).replace(/[^0-9.\-]/g,''));return isFinite(n)?n+' Days':''}
+document.querySelectorAll('input.dys').forEach(x=>{
+x.addEventListener('focus',()=>{x.value=x.value.replace(/[^0-9.]/g,'')});
+x.addEventListener('input',()=>{const c=x.value.replace(/[^0-9.]/g,'').replace(/(\..*)\./g,'$1');if(c!==x.value)x.value=c});
+x.addEventListener('blur',()=>{x.value=x.value.trim()===''?'':dz(x.value);save()})});
+function syncD(){fitT();document.querySelectorAll('input.dys').forEach(x=>{if(document.activeElement!==x&&x.value.trim()!==''&&!/Days$/.test(x.value))x.value=dz(x.value)});document.querySelectorAll('#rows tr').forEach(tr=>{const x=tr.querySelector('.mtx');if(!x||document.activeElement===x)return;const r=rows[+tr.dataset.i];x.value=r&&r.m?ml(r.m):''});document.querySelectorAll('.dtx').forEach(x=>{if(document.activeElement===x)return;const v=$(x.dataset.d).value;x.value=v?ds(D(v)):'';x.classList.remove('bad')})}
 document.querySelectorAll('.dtx').forEach(x=>{
 x.addEventListener('change',()=>{const r=parseD(x.value);if(r===null){x.classList.add('bad');return}x.classList.remove('bad');$(x.dataset.d).value=r;calc();save();x.value=r?ds(D(r)):''});
 x.addEventListener('blur',()=>{if(!x.classList.contains('bad'))syncD()})});
