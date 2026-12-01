@@ -306,7 +306,7 @@ const num=x=>{const v=parseFloat(x);return isFinite(v)?v:0};
 const r2=v=>Math.round((v+Number.EPSILON)*100)/100;
 const f=v=>r2(v).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
 const aed=v=>v?(v<0?'('+f(-v)+') AED':f(v)+' AED'):'-';
-const dys=(v,p=2)=>v?v.toFixed(p)+' Days':'-';
+const dys=(v,p=2)=>v?v.toFixed(p)+(Math.abs(v)===1?' Day':' Days'):'-';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const D=s=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(s||''))return NaN;const[y,m,d]=s.split('-').map(Number);return Date.UTC(y,m-1,d)};
 const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
@@ -444,12 +444,12 @@ if(mo==null||mo<0||mo>11)return null;if(y<100)y+=y>50?1900:2000;return y+'-'+Str
 $('rows').addEventListener('change',e=>{const x=e.target;if(!x.classList.contains('mtx'))return;const tr=x.closest('tr'),i=+tr.dataset.i,r=parseM(x.value);
 if(r===null){x.value=rows[i].m?ml(rows[i].m):'';return}rows[i].m=r;tr.querySelector('.mnat').value=r;calc();save();x.value=r?ml(r):''});
 $('rows').addEventListener('click',e=>{const b=e.target.closest('.mcal');if(!b)return;const n=b.parentNode.querySelector('.mnat');try{n.showPicker()}catch(x){n.focus()}});
-function dz(v){const n=parseFloat(String(v).replace(/[^0-9.\-]/g,''));return isFinite(n)?n+' Days':''}
+function dz(v){const n=parseFloat(String(v).replace(/[^0-9.\-]/g,''));return isFinite(n)?n+(n===1?' Day':' Days'):''}
 document.querySelectorAll('input.dys').forEach(x=>{
 x.addEventListener('focus',()=>{x.value=x.value.replace(/[^0-9.]/g,'')});
 x.addEventListener('input',()=>{const c=x.value.replace(/[^0-9.]/g,'').replace(/(\..*)\./g,'$1');if(c!==x.value)x.value=c});
 x.addEventListener('blur',()=>{x.value=x.value.trim()===''?'':dz(x.value);save()})});
-function syncD(){fitT();document.querySelectorAll('input.dys').forEach(x=>{if(document.activeElement!==x&&x.value.trim()!==''&&!/Days$/.test(x.value))x.value=dz(x.value)});document.querySelectorAll('#rows tr').forEach(tr=>{const x=tr.querySelector('.mtx');if(!x||document.activeElement===x)return;const r=rows[+tr.dataset.i];x.value=r&&r.m?ml(r.m):''});document.querySelectorAll('.dtx').forEach(x=>{if(document.activeElement===x)return;const v=$(x.dataset.d).value;x.value=v?ds(D(v)):'';x.classList.remove('bad')})}
+function syncD(){fitT();document.querySelectorAll('input.dys').forEach(x=>{if(document.activeElement!==x&&x.value.trim()!==''&&!/Days?$/.test(x.value))x.value=dz(x.value)});document.querySelectorAll('#rows tr').forEach(tr=>{const x=tr.querySelector('.mtx');if(!x||document.activeElement===x)return;const r=rows[+tr.dataset.i];x.value=r&&r.m?ml(r.m):''});document.querySelectorAll('.dtx').forEach(x=>{if(document.activeElement===x)return;const v=$(x.dataset.d).value;x.value=v?ds(D(v)):'';x.classList.remove('bad')})}
 document.querySelectorAll('.dtx').forEach(x=>{
 x.addEventListener('change',()=>{const r=parseD(x.value);if(r===null){x.classList.add('bad');return}x.classList.remove('bad');$(x.dataset.d).value=r;calc();save();x.value=r?ds(D(r)):''});
 x.addEventListener('blur',()=>{if(!x.classList.contains('bad'))syncD()})});
