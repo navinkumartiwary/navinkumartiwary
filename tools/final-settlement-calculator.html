@@ -200,7 +200,7 @@ button.b:disabled{opacity:.6;cursor:wait}
 <tbody>
 <tr><td>Start Date</td><td class="c"><span id="lstart">-</span><input type="hidden" id="lfrom"></td></tr>
 <tr><td>End Date</td><td class="c" id="lend">-</td></tr>
-<tr><td>Prev. (Paid Leaves Taken + Lapse Leave):</td><td class="in"><input id="ltak" class="dys" inputmode="decimal" autocomplete="off"></td></tr>
+<tr><td>Prev. (Leave Taken + Encashed + Lapse Leave):</td><td class="in"><input id="ltak" class="dys" inputmode="decimal" autocomplete="off"></td></tr>
 <tr><td>Unpaid Days (if any):</td><td class="in"><input id="unp" class="dys" inputmode="decimal" autocomplete="off"></td></tr>
 <tr><td>Total Work Days:</td><td class="c" id="lwork">-</td></tr>
 <tr><td>Entitled (1 yr &amp; above):</td><td class="c" id="le1">-</td></tr>
@@ -259,8 +259,8 @@ button.b:disabled{opacity:.6;cursor:wait}
 <h3>Leave</h3>
 <ul>
 <li>Total work days = (End date − Leave start date + 1) − Unpaid days</li>
-<li>1 year &amp; above: <code>Work days × 30 ÷ 365 − (Previous paid leaves taken + Lapse leave)</code></li>
-<li>6 months to under 1 year: <code>Work days × 24 ÷ 365 − (Previous paid leaves taken + Lapse leave)</code> (2 days a month); under 6 months: nil</li>
+<li>1 year &amp; above: <code>Work days × 30 ÷ 365 − (Previous leave taken + Encashed + Lapse leave)</code></li>
+<li>6 months to under 1 year: <code>Work days × 24 ÷ 365 − (Previous leave taken + Encashed + Lapse leave)</code> (2 days a month); under 6 months: nil</li>
 <li>Leave salary = Basic ÷ 30 × Total leave days</li>
 </ul>
 <h3>Gratuity</h3>
