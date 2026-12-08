@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Team Task Manager · Navin Kumar Tiwary</title>
+<link rel="icon" href="../favicon.ico?v=2" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../images/favicon-32.png?v=2">
+<link rel="apple-touch-icon" href="../images/apple-touch-icon.png?v=2">
+<meta name="description" content="A task manager web app by Navin Kumar Tiwary for a 14-person HR and admin team: assign tasks, set deadlines, track status and progress, approve extensions, with a manager dashboard. Built on Google Sheets and Apps Script.">
+<link rel="canonical" href="https://navinkumartiwary.github.io/navinkumartiwary/work/team-task-manager.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Navin Kumar Tiwary">
+<meta property="og:title" content="Team Task Manager · Navin Kumar Tiwary">
+<meta property="og:description" content="A task manager web app by Navin Kumar Tiwary for a 14-person HR and admin team: assign tasks, set deadlines, track status and progress, approve extensions, with a manager dashboard. Built on Google Sheets and Apps Script.">
+<meta property="og:url" content="https://navinkumartiwary.github.io/navinkumartiwary/work/team-task-manager.html">
+<meta property="og:image" content="https://navinkumartiwary.github.io/navinkumartiwary/images/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../blog/blog.css">
+<style>
+.facts-row{display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:12px; margin:0 0 2em}
+.facts-row div{border:1px solid var(--line); border-radius:12px; padding:16px 18px; background:var(--soft)}
+.facts-row b{display:block; font-size:1.625rem; font-weight:800; color:var(--navy); line-height:1.1; font-variant-numeric:tabular-nums}
+.facts-row span{font-size:.875rem; color:var(--muted)}
+.flow{list-style:none; padding:0; margin:0 0 1.6em; display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:10px; counter-reset:f}
+.flow li{counter-increment:f; position:relative; border:1px solid var(--line); border-radius:12px; padding:16px 16px 14px; background:#fff; margin:0}
+.flow li::before{content:counter(f); display:grid; place-items:center; width:26px; height:26px; border-radius:50%; background:var(--navy); color:#fff; font-size:.8125rem; font-weight:800; margin-bottom:8px}
+.flow b{display:block; color:var(--ink); font-size:.9688rem; line-height:1.3}
+.flow span{display:block; font-size:.8438rem; color:var(--muted); line-height:1.45; margin-top:4px}
+.shot{margin:0 0 1.8em}
+.shot img{display:block; width:100%; height:auto; border:1px solid var(--line); border-radius:12px; box-shadow:0 14px 30px -18px rgba(18,34,63,.45)}
+.shot figcaption{font-size:.875rem; color:var(--muted); margin-top:10px; line-height:1.5}
+.shot.duo{display:grid; grid-template-columns:minmax(0,1.9fr) minmax(0,1fr); gap:18px; align-items:start}
+.shot.duo figcaption{grid-column:1 / -1; margin-top:0}
+td.c, th.c{text-align:center}
+td.wrapc{white-space:normal}
+
+@media (max-width: 760px){
+  .facts-row{grid-template-columns:repeat(2, minmax(0,1fr))}
+  .flow{grid-template-columns:repeat(2, minmax(0,1fr))}
+  .shot.duo{grid-template-columns:minmax(0,1fr)}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><span class="mint">Navin</span>&nbsp;Kumar Tiwary</a>
+    <nav aria-label="Site">
+      <a href="../index.html">Home</a>
+      <a href="../index.html#built" aria-current="page">Work samples</a>
+      <a href="../blog/index.html">Articles</a>
+      <a href="../tools/gratuity-calculator.html">Gratuity Calculator</a>
+      <a href="../tools/leave-calculator.html">Leave Calculator</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+<section class="pagehead">
+  <div class="wrap narrow">
+    <p class="crumb"><a href="../index.html#built">Work samples</a> / Web app</p>
+    <h1>Team Task Manager</h1>
+    <p class="sub">A shared task board where anyone in the team can assign work, set deadlines and keep the status current, and managers see the whole team at a glance.</p>
+    <div class="meta"><span>Designed and built by Navin Kumar Tiwary</span><span>Google Apps Script · Google Sheets · HTML / JavaScript</span></div>
+  </div>
+</section>
+<main>
+  <article class="post wrap narrow">
+    <div class="facts-row">
+      <div><b>14</b><span>people in the HR and admin team</span></div>
+      <div><b>3</b><span>roles: Admin, Manager, Employee</span></div>
+      <div><b>5</b><span>views: my tasks, assigned by me, board, calendar, dashboard</span></div>
+      <div><b>0</b><span>licence cost: runs on Google Sheets</span></div>
+    </div>
+
+    <h2>The problem</h2>
+    <p>An HR and admin team hands out work all day: a visa renewal, timesheets from a site, a camp inspection, a payroll check for management. When those requests live in conversations and notebooks, it's hard to answer simple questions. Who is working on what? What is late? Did anyone agree to move a deadline?</p>
+    <p>I wanted one place where anyone in the team could give a task to themselves or to a colleague, set a deadline and keep the status current, and where managers could see the whole team's workload without chasing people for updates.</p>
+
+    <h2>What I built</h2>
+    <p>Team Task Manager is a small web app. The data sits in a Google Sheet, and Google Apps Script serves the app and checks every action on the server. Staff open it from one team link, sign in with their staff ID and a private PIN, and see the screens their role allows.</p>
+    <p>This is how a task moves through the app:</p>
+    <ol class="flow">
+      <li><b>Create and assign</b><span>Anyone gives a task to themselves or a colleague, with a category, priority and deadline.</span></li>
+      <li><b>Plan and work</b><span>The assignee sets planned times. Start now and Finish now record the actual times.</span></li>
+      <li><b>Ask for more time</b><span>If the deadline won't hold, the assignee asks with a reason; the assigner approves or refuses.</span></li>
+      <li><b>Close with a note</b><span>Completed tasks need a short note. Every change is written to the history.</span></li>
+    </ol>
+
+    <h2>The screens</h2>
+    <figure class="shot">
+      <img src="../images/work/ttm-board.jpg" alt="Team board with columns for Not started, In progress, On hold, Overdue and Completed" width="1600" height="950" loading="lazy">
+      <figcaption><b>Team board.</b> Every task in a column by status. Overdue tasks move to their own column automatically, and each card shows who it is for, who assigned it, the deadline and progress.</figcaption>
+    </figure>
+    <figure class="shot duo">
+      <img src="../images/work/ttm-task.jpg" alt="Task window with title, assignee, deadline, planned and actual times, status and progress" width="964" height="930" loading="lazy">
+      <img src="../images/work/ttm-phone.jpg" alt="My tasks on a phone" width="600" height="815" loading="lazy">
+      <figcaption><b>A task, and the phone view.</b> The task window holds the details, planned and actual times, status, progress and comments. On a phone, staff see their own tasks first and can update them on site.</figcaption>
+    </figure>
+    <figure class="shot">
+      <img src="../images/work/ttm-dashboard.jpg" alt="Dashboard with open, overdue and completed task counts and a table by person" width="1600" height="950" loading="lazy">
+      <figcaption><b>Dashboard for managers.</b> Open, overdue and completed tasks, the share finished on time, and a line for each person with their open, overdue and completed work and average time taken.</figcaption>
+    </figure>
+    <figure class="shot">
+      <img src="../images/work/ttm-ext.jpg" alt="Extension request with Approve and Refuse buttons" width="1600" height="350" loading="lazy">
+      <figcaption><b>Extension requests.</b> The request shows the old and new deadline and the reason. One click approves or refuses it, and the decision goes into the task history.</figcaption>
+    </figure>
+    <p class="note">Screenshots use sample names and tasks. No real employee details are shown.</p>
+
+    <h2>Who can do what</h2>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Action</th><th class="c">Employee</th><th class="c">Manager</th><th class="c">Admin</th></tr></thead>
+        <tbody>
+          <tr><td>Create tasks for yourself or anyone</td><td class="c">✔</td><td class="c">✔</td><td class="c">✔</td></tr>
+          <tr><td>See tasks</td><td class="c">Own and assigned by you</td><td class="c">All</td><td class="c">All</td></tr>
+          <tr><td>Update status, times, progress, comments</td><td class="c">Tasks assigned to you</td><td class="c">All</td><td class="c">All</td></tr>
+          <tr><td>Change title, assignee, priority, deadline</td><td class="c">Tasks you assigned</td><td class="c">All</td><td class="c">All</td></tr>
+          <tr><td>Approve or refuse extensions</td><td class="c">Tasks you assigned</td><td class="c">Tasks they assigned</td><td class="c">All</td></tr>
+          <tr><td>See the dashboard</td><td class="c">–</td><td class="c">✔</td><td class="c">✔</td></tr>
+          <tr><td>Cancel, reopen or delete a task</td><td class="c">–</td><td class="c">–</td><td class="c">✔</td></tr>
+          <tr><td>Add employees, change roles, reset PINs</td><td class="c">–</td><td class="c">–</td><td class="c">✔</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Built to be safe with team data</h2>
+    <ul>
+      <li><strong>Checks on the server.</strong> Every permission in the table above is checked by the server, not just hidden in the screen, so a role can't be bypassed from the browser.</li>
+      <li><strong>Private PINs.</strong> Everyone starts with a default PIN and must choose their own at first sign-in. PINs are stored as salted hashes, never as plain text, and five wrong tries lock the account for 15 minutes.</li>
+      <li><strong>One Admin.</strong> Only one person can reset PINs, change roles or delete tasks, and the server refuses to make anyone else Admin.</li>
+      <li><strong>No lost updates.</strong> If two people edit the same task at the same moment, the second save is stopped and asked to refresh instead of silently overwriting the first.</li>
+      <li><strong>Full history.</strong> Every change records who made it, when, and the old and new value.</li>
+    </ul>
+
+    <h2>Why Google Sheets and Apps Script</h2>
+    <p>A Google Sheet and Apps Script need nothing new to buy or install. The data stays in a Sheet that HR can open, filter and back up like any other file, and the app itself is one link that works the same on a desktop in the office and on a phone at a site. An in-app user guide explains each screen, so new people can start without a training session.</p>
+
+    <div class="author">
+      <img class="avatar" src="../images/navin-avatar.jpg" alt="Navin Kumar Tiwary" width="60" height="60">
+      <div>
+        <b>Navin Kumar Tiwary</b>
+        <p>Senior HR &amp; Payroll Officer in Abu Dhabi. Payroll for 1,200+ employees and <span data-exp="years">14</span> years in UAE construction HR. <a href="../index.html#contact">Get in touch</a></p>
+      </div>
+    </div>
+  </article>
+</main>
+<footer>
+  <div class="wrap"><span>© 2026 Navin Kumar Tiwary</span><a href="../index.html#built">← Back to work samples</a></div>
+</footer>
+<script src="../assets/experience.js"></script>
+</body>
+</html>
