@@ -347,6 +347,18 @@ footer .flock:hover{color:rgba(255,255,255,.7)}
   .top .btn{padding:8px 14px}
 }
 
+/* team web apps */
+.agrid{list-style:none; margin:0; padding:16px 0 0; display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:34px 26px}
+.agrid .pcard{padding:24px 24px 20px}
+.agrid .pcard > p{font-size:.9688rem}
+.agrid ul.feat{margin:0 0 14px; padding:0; list-style:none; display:grid; gap:7px}
+.agrid ul.feat li{position:relative; padding-left:20px; font-size:.9063rem; line-height:1.5; color:var(--text)}
+.agrid ul.feat li::before{content:""; position:absolute; left:2px; top:.55em; width:8px; height:8px; border-radius:50%; background:var(--c)}
+.agrid ul.feat b{color:var(--ink)}
+.agrid .tags{margin-top:auto; display:flex; flex-wrap:wrap; gap:6px}
+.agrid .tags small{margin:0}
+.agrid .tags small + small{background:#fff; color:var(--c); box-shadow:inset 0 0 0 1.5px var(--c)}
+@media (max-width: 1000px){ .agrid{grid-template-columns:minmax(0,1fr); max-width:560px; margin:0 auto} }
 /* colourful blocks across the homepage (same style as Projects) */
 :is(.wins,.areas,.arts,.htools,.cert-list,.duties,.clist,.chips) > :nth-child(6n+1){--c:#2F6FD6; --bg:#EEF4FF}
 :is(.wins,.areas,.arts,.htools,.cert-list,.duties,.clist,.chips) > :nth-child(6n+2){--c:#2E9E5B; --bg:#ECF8F0}
@@ -650,6 +662,36 @@ footer .flock:hover{color:rgba(255,255,255,.7)}
           <li class="pcard c-teal"><span class="pico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></span><h4><i>5.</i> PDF and reporting</h4><p>One-click PDF of payroll and the weekly management report, plus PDF splitting and bulk unblocking.</p><small>6 macros</small></li>
           <li class="pcard c-amber"><span class="pico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0 5 5L21 13l-8 8-3-3 8-8-1.3-1.3a4 4 0 0 0-5-5L14 5z"/><path d="m3 21 6-6"/></svg></span><h4><i>6.</i> Utilities and HR launcher</h4><p>31 clean-up tools, and 26 shortcuts that open HR registers, letter templates and shared folders.</p><small>57 macros</small></li>
         </ol>
+      </div>
+
+      <div class="others">
+        <h3>Web apps I built for my team</h3>
+        <ul class="agrid">
+          <li class="pcard c-violet"><span class="pico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="17" rx="2"/><path d="M9 2.5h6v3H9z"/><path d="m8.5 12 2 2 4-4M8.5 17.5h7"/></svg></span>
+            <h4>Team Task Manager</h4>
+            <p>A shared task board for our 14-person HR and admin team. Anyone can give a task to themselves or to a colleague, set a deadline and keep the status up to date, and managers see the whole team's workload in one place.</p>
+            <ul class="feat">
+              <li><b>Assign and plan:</b> self-assigned or assigned tasks, with a deadline, planned start and end, and a priority.</li>
+              <li><b>Track the work:</b> Start now and Finish now buttons record actual times; status and progress % show where each task stands.</li>
+              <li><b>Extensions:</b> people ask for more time with a reason, and the person who assigned the task approves or refuses it.</li>
+              <li><b>Views:</b> My tasks, Assigned by me, a team board, a calendar and a manager dashboard.</li>
+              <li><b>Control:</b> sign-in with staff ID and a private PIN, three roles (Admin, Manager, Employee), a full change history and an in-app user guide.</li>
+            </ul>
+            <div class="tags"><small>Google Apps Script</small><small>Google Sheets</small><small>HTML / JavaScript</small></div>
+          </li>
+          <li class="pcard c-teal"><span class="pico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="m16 11 2 2 4-4"/></svg></span>
+            <h4>Recruitment Tracker</h4>
+            <p>Follows every candidate from CV to first day on site. I built it on top of the recruitment tracking sheet I kept in Excel, so the whole team can update candidates and the dashboard refreshes on its own.</p>
+            <ul class="feat">
+              <li><b>Stages:</b> CV received, Shortlisted, Selected, Offer made, Offer signed, Documents received, Visa in process and Joined, plus on hold and drop-out reasons.</li>
+              <li><b>Live dashboard:</b> pipeline by stage for labour and staff, offers and joinings by month, numbers by project and recruiter, and overdue joinings.</li>
+              <li><b>Quick updates:</b> change a status straight from the candidate list; the stage date fills in by itself.</li>
+              <li><b>Notifications:</b> an in-app bell tells recruiters and managers when one of their candidates changes.</li>
+              <li><b>Control:</b> Admin, Manager and Recruiter roles, a history of every change with who made it and when, and export to Excel.</li>
+            </ul>
+            <div class="tags"><small>Google Apps Script</small><small>Google Sheets</small><small>HTML / JavaScript</small></div>
+          </li>
+        </ul>
       </div>
 
       <div class="others">
