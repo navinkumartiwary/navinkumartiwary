@@ -128,7 +128,7 @@ footer a{color:#E2C27F; text-decoration:none; font-weight:700}
 :root{--gold-d:#8C6623; --amd:#B3261E; --amd-bg:#FDEDEC}
 .pagehead .sub{max-width:820px}
 .inc{display:flex; flex-wrap:wrap; gap:8px; margin-top:18px}
-.inc span{background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.22); color:#fff; border-radius:999px; padding:6px 12px; font-size:.8125rem; font-weight:600}
+.inc button{cursor:pointer; font-family:Manrope,system-ui,sans-serif; transition:background .15s, color .15s; background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.22); color:#fff; border-radius:999px; padding:6px 12px; font-size:.8125rem; font-weight:600}
 .ll{max-width:1240px; margin:0 auto; padding:0 24px 60px}
 .disc{margin:26px 0 0; background:#FFF8E8; border:1px solid #EBD9A8; border-radius:12px; padding:12px 16px; font-size:.875rem; color:#5B4A1E; line-height:1.55}
 .disc a{color:var(--gold-d); font-weight:700}
@@ -217,6 +217,9 @@ mark{background:#FFE58A; color:inherit; border-radius:3px; padding:0 1px}
 .acts{display:flex; gap:2px}
 .ct{border:0; background:none; color:var(--muted); font:600 .75rem Manrope,system-ui,sans-serif; cursor:pointer; padding:2px 4px}
 .ct:hover{color:var(--navy)}
+.inc button:hover{background:rgba(255,255,255,.24)}
+.inc button[aria-pressed="true"]{background:#fff; color:var(--navy); border-color:#fff}
+.showall{border:1px solid var(--line); background:#fff; color:var(--navy); font:700 .8125rem Manrope,system-ui,sans-serif; border-radius:999px; padding:5px 11px; cursor:pointer; margin-left:8px}
 @media (max-width: 960px){ .kgrid{grid-template-columns:repeat(2,minmax(0,1fr))} }
 @media (max-width: 960px){
   .grid{grid-template-columns:minmax(0,1fr)}
@@ -246,10 +249,10 @@ mark{background:#FFE58A; color:inherit; border-radius:3px; padding:0 1px}
     <h1>UAE Labour Law</h1>
     <p class="sub">Federal Decree-Law No. (33) of 2021 Regarding the Regulation of Employment Relationships, with every amendment built in, and its Executive Regulations. Private sector, article by article and searchable.</p>
     <div class="inc">
-      <span>Decree-Law 33 of 2021 · 74 articles</span>
-      <span>Amended by Decree-Law 14 of 2022</span>
-      <span>Amended by Decree-Law 9 of 2024</span>
-      <span>Cabinet Resolution 1 of 2022 · 39 articles</span>
+      <button type="button" data-doc="law" title="Show the whole Labour Law">Decree-Law 33 of 2021 · 74 articles</button>
+      <button type="button" data-f="Amended by Decree-Law 14 of 2022" title="Show only the article it changed">Amended by Decree-Law 14 of 2022</button>
+      <button type="button" data-f="Amended by Decree-Law 9 of 2024" title="Show only the articles it changed">Amended by Decree-Law 9 of 2024</button>
+      <button type="button" data-doc="regs" title="Show the whole Executive Regulations">Cabinet Resolution 1 of 2022 · 39 articles</button>
     </div>
     <p class="asof">Text as published by MOHRE in its consolidated PDF (file version 18 November 2025). Last checked on 10 December 2026.</p>
   </div>
@@ -1086,9 +1089,11 @@ mark{background:#FFE58A; color:inherit; border-radius:3px; padding:0 1px}
     const w=document.createTreeWalker(root, NodeFilter.SHOW_TEXT); const ns=[]; while(w.nextNode()) ns.push(w.currentNode);
     ns.forEach(n=>{ if(!re.test(n.data)) return; re.lastIndex=0; const f=document.createDocumentFragment(); let last=0; n.data.replace(re,(m,i)=>{ f.append(n.data.slice(last,i)); const mk=document.createElement('mark'); mk.textContent=m; f.append(mk); last=i+m.length; }); f.append(n.data.slice(last)); n.replaceWith(f); });
   }
+  const PRESET={'Amended by Decree-Law 14 of 2022':[[8],[]],'Amended by Decree-Law 9 of 2024':[[54,60],[]]};
   const TOPICS={"Contracts & probation": [[8, 9, 10, 12], [10, 11, 12, 13]], "Work permits": [[6, 11], [6, 7, 8, 9]], "Working hours & overtime": [[17, 18, 19, 20, 21], [15]], "Wages": [[22, 23, 24, 25, 26, 27], [16, 17]], "Leave": [[28, 29, 30, 31, 32, 33, 34, 35], [18, 19, 20, 21]], "Safety & injuries": [[36, 37, 38], [22, 23, 26]], "Discipline": [[39, 40, 41], [24]], "Termination & notice": [[42, 43, 44, 45, 46, 47, 48, 49, 50], [25, 27, 28]], "Gratuity & final dues": [[51, 52, 53], [29, 30]], "Disputes": [[54, 55, 56], [31, 32]], "Penalties & inspection": [[57, 58, 59, 60, 61, 62, 63, 64], [33, 34]]};
   const toast=$('#toast');
-  let topic=null; const chipBtns=$$('.chips button');
+  Object.assign(TOPICS,PRESET);
+  let topic=null; const chipBtns=$$('.chips button'); const incBtns=$$('.inc button');
   let tmr;
   function run(){
     const v=q.value.trim(); clr.style.display=v?'block':'none';
@@ -1109,14 +1114,24 @@ mark{background:#FFE58A; color:inherit; border-radius:3px; padding:0 1px}
       if(ok){ counts[a.dataset.doc]++; if(re){ hl(a.querySelector('.body'),re); hl(a.querySelector('h3'),re);} }
     });
     $$('.cnt').forEach(c=>c.textContent=counts[c.dataset.c]);
+    $$('details.pre').forEach(d=>d.hidden=!!(topic||artNum||re));
     docs.forEach(d=>d.querySelector('.none').style.display = counts[d.dataset.doc]?'none':'block');
-    if(topic && !v){ rc.textContent=`${topic}: ${counts.law+counts.regs} articles`; if(counts[active]===0) show(active==='law'?'regs':'law'); buildJump(); return; }
+    if(topic && !v){ const nn=counts.law+counts.regs; rc.innerHTML=`<b>${topic}</b>: ${nn} article${nn===1?'':'s'}<button type="button" class="showall">Show all</button>`; if(counts[active]===0) show(active==='law'?'regs':'law'); buildJump(); return; }
     rc.textContent = (re||artNum) ? `${counts.law+counts.regs} matching article${counts.law+counts.regs===1?'':'s'}`+(term!==v?` (showing "${term}")`:'') : '';
     if((re||artNum) && counts[active]===0 && counts[active==='law'?'regs':'law']>0) show(active==='law'?'regs':'law');
     buildJump();
   }
-  q.addEventListener('input',()=>{ if(topic){ topic=null; chipBtns.forEach(b=>b.setAttribute('aria-pressed','false')); } clearTimeout(tmr); tmr=setTimeout(run,180); });
-  chipBtns.forEach(b=>b.addEventListener('click',()=>{ const on=topic!==b.dataset.topic; topic=on?b.dataset.topic:null; chipBtns.forEach(x=>x.setAttribute('aria-pressed', String(on && x===b))); q.value=''; run(); window.scrollTo({top:$('.bar').getBoundingClientRect().top+scrollY}); }));
+  function setTopic(k){ topic=k; chipBtns.forEach(x=>x.setAttribute('aria-pressed', String(!!k && x.dataset.topic===k))); incBtns.forEach(x=>x.setAttribute('aria-pressed', String(!!k && x.dataset.f===k))); }
+  function toBar(){ window.scrollTo({top:$('.bar').getBoundingClientRect().top+scrollY}); }
+  incBtns.forEach(b=>b.addEventListener('click',()=>{
+    q.value='';
+    if(b.dataset.doc){ setTopic(null); run(); show(b.dataset.doc); incBtns.forEach(x=>x.setAttribute('aria-pressed', String(x===b))); history.replaceState(null,'','#'+b.dataset.doc); }
+    else { setTopic(topic===b.dataset.f?null:b.dataset.f); run(); }
+    toBar();
+  }));
+  rc.addEventListener('click',e=>{ if(e.target.closest('.showall')){ setTopic(null); incBtns.forEach(x=>x.setAttribute('aria-pressed','false')); run(); } });
+  q.addEventListener('input',()=>{ if(topic){ setTopic(null); } clearTimeout(tmr); tmr=setTimeout(run,180); });
+  chipBtns.forEach(b=>b.addEventListener('click',()=>{ setTopic(topic===b.dataset.topic?null:b.dataset.topic); q.value=''; run(); toBar(); }));
   // arrow keys on tabs
   $('.tabs').addEventListener('keydown',e=>{ if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft') return; const i=tabs.findIndex(b=>b.getAttribute('aria-selected')==='true'); const nb=tabs[(i+1)%2]; nb.focus(); nb.click(); });
   clr.addEventListener('click',()=>{ q.value=''; run(); q.focus(); });
