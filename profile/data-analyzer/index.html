@@ -786,12 +786,12 @@ function buildPivot(){
     var ck = colCol ? (isBlank(r[colCol]) ? "(blank)" : String(r[colCol])) : "Value";
     if (!rowVals[rk]) { rowVals[rk] = []; rowLabels.push(rk); }
     if (!colVals[ck]) { colVals[ck] = []; colLabels.push(ck); }
-    var key = rk + " " + ck;
+    var key = rk + "�" + ck;
     if (!cell[key]) cell[key] = [];
     cell[key].push(r[valCol]); rowVals[rk].push(r[valCol]); colVals[ck].push(r[valCol]); allVals.push(r[valCol]);
   });
   var matrix = rowLabels.map(function(rk){
-    return colLabels.map(function(ck){ return aggregate(cell[rk + " " + ck] || [], agg); });
+    return colLabels.map(function(ck){ return aggregate(cell[rk + "�" + ck] || [], agg); });
   });
   state.pivot = {
     rowCol: rowCol, colCol: colCol, valCol: valCol, agg: agg,
