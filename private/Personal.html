@@ -21,6 +21,10 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth; scroll-padding-top:calc(var(--barh, 67px) + var(--tabsh, 62px) + 16px)}
 body{margin:0; background:var(--page); color:var(--text); font-family:var(--font); font-size:16px; line-height:1.65; -webkit-font-smoothing:antialiased}
+/* responsive font: bigger screens get proportionally bigger text */
+@media (min-width:1601px){ body{zoom:1.12} }
+@media (min-width:2001px){ body{zoom:1.22} }
+@media (min-width:2601px){ body{zoom:1.32} }
 a{color:var(--navy2)}
 button{font:inherit; cursor:pointer}
 
