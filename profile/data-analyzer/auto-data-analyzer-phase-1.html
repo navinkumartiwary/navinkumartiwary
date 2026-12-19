@@ -346,13 +346,39 @@
   <section class="card hidden" id="manualCard">
     <div class="card-head">
       <h2>Manual fixes — your edits</h2>
-      <span class="hint">Auto-clean handles the bulk of the work, but partly-blank columns were kept for you. Use these tools only on the columns you decide need fixing — fill blanks, remove rows blank in a column, rename or delete a column. Every change applies instantly to the table above and flows into the Dashboard tab.</span>
+      <span class="hint">Auto-clean handles the bulk of the work, but partly-blank columns were kept for you. Use these tools only on the columns you decide need fixing — fill blank values with a value of your choice, replace any value with another, fix text case, remove rows blank in a column, rename or delete a column. Fill and replace can work on one column or on the whole table. Every change applies instantly to the table above and flows into the Dashboard tab.</span>
     </div>
     <div class="builder">
       <div class="field"><label for="editCol">Column to fix</label><select id="editCol"></select></div>
-      <div class="field"><label for="findText">Find text</label><input type="text" id="findText" placeholder="e.g. HO" /></div>
+      <div class="field"><label for="findText">Find value</label><input type="text" id="findText" placeholder="e.g. HO" /></div>
       <div class="field"><label for="replaceText">Replace with</label><input type="text" id="replaceText" placeholder="e.g. Head Office" /></div>
+      <div class="field"><label for="replaceMode">Replace matches</label>
+        <select id="replaceMode">
+          <option value="contains">Cells containing the text</option>
+          <option value="exact">Exact cell value only</option>
+          <option value="blank">Blank cells only</option>
+        </select>
+      </div>
+      <div class="field"><label for="replaceScope">Replace in</label>
+        <select id="replaceScope">
+          <option value="col">Selected column only</option>
+          <option value="all">All columns (whole table)</option>
+        </select>
+      </div>
       <div class="field"><label for="fillText">Fill blank cells with</label><input type="text" id="fillText" placeholder="e.g. Not Assigned or 0" /></div>
+      <div class="field"><label for="fillMode">Fill blanks using</label>
+        <select id="fillMode">
+          <option value="custom">The value typed on the left</option>
+          <option value="above">Copy the value from the row above</option>
+          <option value="zero">0 — zero, for number columns</option>
+        </select>
+      </div>
+      <div class="field"><label for="fillScope">Fill blanks in</label>
+        <select id="fillScope">
+          <option value="col">Selected column only</option>
+          <option value="all">All columns (whole table)</option>
+        </select>
+      </div>
       <div class="field"><label for="caseSel">Text case for this column</label>
         <select id="caseSel">
           <option value="title">Title Case (Head Office)</option>
@@ -364,8 +390,8 @@
       <div class="field"><label for="renameText">Rename column to</label><input type="text" id="renameText" placeholder="New column name" /></div>
     </div>
     <div class="actions">
-      <button class="btn small" id="replaceBtn" type="button">Find &amp; replace</button>
-      <button class="btn small" id="fillBtn" type="button">Fill blanks in column</button>
+      <button class="btn small" id="replaceBtn" type="button">Replace value</button>
+      <button class="btn small" id="fillBtn" type="button">Fill blank cells</button>
       <button class="btn small" id="caseBtn" type="button">Apply text case</button>
       <button class="btn small" id="dropBlankRowsBtn" type="button">Remove rows blank in this column</button>
     </div>
@@ -908,22 +934,53 @@ function startCellEdit(td){
   input.addEventListener("click", function(e){ e.stopPropagation(); });
 }
 function manualReplace(){
+  var mode = $("replaceMode").value, scope = $("replaceScope").value;
   var col = $("editCol").value, find = $("findText").value, repl = $("replaceText").value;
-  if (!col) { setStatus("Import data first, then pick a column to fix.", "err"); return; }
-  if (!find) { setStatus("Type the text to find first.", "err"); return; }
+  if (scope === "col" && !col) { setStatus("Import data first, then pick a column to fix.", "err"); return; }
+  if (mode !== "blank" && !find) { setStatus("Type the value to find first.", "err"); return; }
+  var cols = scope === "all" ? state.headers : [col];
   var count = 0;
-  state.rows.forEach(function(r){
-    var v = String(r[col] === null || r[col] === undefined ? "" : r[col]);
-    if (v.indexOf(find) !== -1) { r[col] = v.split(find).join(repl); count++; }
+  cols.forEach(function(c){
+    state.rows.forEach(function(r){
+      var raw = r[c];
+      var v = String(raw === null || raw === undefined ? "" : raw);
+      if (mode === "blank") {
+        if (isBlank(raw)) { r[c] = repl; count++; }
+      } else if (mode === "exact") {
+        if (v.trim() === find.trim()) { r[c] = repl; count++; }
+      } else if (v.indexOf(find) !== -1) {
+        r[c] = v.split(find).join(repl); count++;
+      }
+    });
   });
-  afterManualEdit(count ? ("Find & replace in “" + col + "”: " + count + " cell(s) updated (“" + find + "” → “" + repl + "”).") : ("Find & replace: “" + find + "” was not found in “" + col + "”."));
+  var where = scope === "all" ? "the whole table" : "“" + col + "”";
+  var what = mode === "blank" ? "blank cells" : (mode === "exact" ? "cells exactly “" + find + "”" : "“" + find + "”");
+  afterManualEdit(count ? ("Replaced " + what + " in " + where + ": " + count + " cell(s) set to “" + repl + "”.") : ("Replace: nothing matched " + what + " in " + where + "."));
 }
 function manualFillBlanks(){
+  var mode = $("fillMode").value, scope = $("fillScope").value;
   var col = $("editCol").value, val = $("fillText").value;
-  if (!col) { setStatus("Import data first, then pick a column to fix.", "err"); return; }
-  var count = 0;
-  state.rows.forEach(function(r){ if (isBlank(r[col])) { r[col] = val; count++; } });
-  afterManualEdit("Filled " + count + " blank cell(s) in “" + col + "” with “" + (val || "(blank)") + "”.");
+  if (scope === "col" && !col) { setStatus("Import data first, then pick a column to fix.", "err"); return; }
+  if (mode === "custom" && val === "") { setStatus("Type the value to fill blank cells with first — or choose “Copy the value from the row above” or “0”.", "err"); return; }
+  var cols = scope === "all" ? state.headers : [col];
+  var count = 0, skipped = 0;
+  cols.forEach(function(c){
+    state.rows.forEach(function(r, i){
+      if (!isBlank(r[c])) return;
+      if (mode === "above") {
+        var src = null;
+        for (var j = i - 1; j >= 0; j--) { if (!isBlank(state.rows[j][c])) { src = state.rows[j][c]; break; } }
+        if (src === null) { skipped++; return; }
+        r[c] = src; count++;
+      } else if (mode === "zero") { r[c] = 0; count++; }
+      else { r[c] = val; count++; }
+    });
+  });
+  var where = scope === "all" ? "all columns" : "“" + col + "”";
+  var how = mode === "above" ? "the value from the row above" : (mode === "zero" ? "0" : "“" + val + "”");
+  var msg = "Filled " + count + " blank cell(s) in " + where + " with " + how + ".";
+  if (skipped) msg += " " + skipped + " blank cell(s) at the top had no value above to copy and were left blank.";
+  afterManualEdit(msg);
 }
 function manualCase(){
   var col = $("editCol").value, mode = $("caseSel").value;
