@@ -800,6 +800,11 @@ pre code{background:transparent!important;color:inherit!important}
  .hero h1,.hero p,.hero .eb{color:#000000!important}
  body{background:#ffffff!important}
 }
+
+/* Dictionary header freeze fix 2026-12-20: main tabs already stick at top:0, so do not add the top-bar height again */
+.dhead{top:calc(var(--tabsh, 62px) + 14px)!important}
+html{scroll-padding-top:calc(var(--tabsh, 62px) + var(--dhh, 0px) + 16px)}
+@media (max-width:640px){.dhead{top:calc(var(--tabsh, 40px) + 10px)!important}html{scroll-padding-top:calc(var(--tabsh, 40px) + var(--dhh, 0px) + 12px)}}
 </style>
 </head>
 <body>
